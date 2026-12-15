@@ -114,11 +114,12 @@ npm run dev
 
 Open the local URL displayed by Vite, usually `http://localhost:5173` or `http://localhost:5174`.
 
-## Google OAuth Configuration
+## Contributors
 
-CivicFix supports Google Sign-In through Google OAuth 2.0.
+| Name | Contribution |
+|---|---|
+| Sakshi Saini | Frontend Development & Authentication |
+| Mansha | User Dashboard |
+| Khushi | Admin Dashboard |
+| Harshit | Backend Development |
 
-1. Open the [Google Cloud Console](https://console.cloud.google.com/).
-2. Create or select your Google Cloud project.
-3. Configure the OAuth consent screen.
-4. Create an OAuth Client ID with the Web Application
