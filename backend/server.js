@@ -1,4 +1,5 @@
 import "./config/env.js"
+import { pathToFileURL } from "url"
 import express from "express"
 import cors from "cors"
 import cookieParser from "cookie-parser"
@@ -106,7 +107,7 @@ export async function startServer() {
 }
 
 // Start server when run directly
-if (process.env.NODE_ENV !== "test" && import.meta.url === `file://${process.argv[1]}`) {
+if (process.env.NODE_ENV !== "test" && import.meta.url === pathToFileURL(process.argv[1]).href) {
   startServer()
 }
 

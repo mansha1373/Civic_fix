@@ -7,7 +7,8 @@ import {
   getMe,
   updateProfile,
   updateSettings,
-  logoutUser
+  logoutUser,
+  googleAuth
 } from "../controllers/authController.js"
 import { protect } from "../middleware/authMiddleware.js"
 
@@ -46,6 +47,7 @@ const loginValidation = [
 // Routes
 router.post("/register", registerValidation, registerUser)
 router.post("/login", loginValidation, loginUser)
+router.post("/google", googleAuth)
 router.post("/admin-login", loginValidation, loginAdmin)
 router.post("/admin/login", loginValidation, loginAdmin)
 router.get("/me", protect, getMe)

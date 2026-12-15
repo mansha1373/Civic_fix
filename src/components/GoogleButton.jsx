@@ -35,8 +35,10 @@ export default function GoogleButton({ onCredential }) {
       if (!live || !box.current) return
       window.google.accounts.id.initialize({
         client_id: id,
-        callback: (res) => {
-          try { handler.current(res.credential) } catch { setError("Google sign-in failed. Please try again.") }
+        callback: async (res) => {
+          setError("")
+          try { await handler.current(res.credential) }
+          catch (e) { setError(e.message || "Google sign-in failed. Please try again.") }
         },
       })
       window.google.accounts.id.renderButton(box.current, {

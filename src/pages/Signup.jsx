@@ -37,7 +37,7 @@ export default function Signup() {
       subtitle="Create a free citizen account in a minute."
       footer={<>Already have an account? <TransitionLink to="/auth">Log in</TransitionLink></>}
     >
-      <GoogleButton onCredential={(cred) => { googleLogin(cred); go("/dashboard") }} />
+      <GoogleButton onCredential={async (cred) => { await googleLogin(cred); go("/dashboard") }} />
       <div className="cf-or"><span>or use email</span></div>
       <form className="cf-form" onSubmit={submit} noValidate>
         <label>Full name

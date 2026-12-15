@@ -8,11 +8,24 @@ import { Readable } from "stream"
  * @returns {Promise<{ secure_url: string, public_id: string, format: string, bytes: number, width: number, height: number }>}
  */
 export async function uploadToCloudinary(buffer, options = {}) {
-  return new Promise((resolve, reject) => {
-    if (!buffer || !Buffer.isBuffer(buffer)) {
-      return reject(new Error("Invalid buffer provided for Cloudinary upload"))
-    }
+  if (!buffer || !Buffer.isBuffer(buffer)) {
+    throw new Error("Invalid buffer provided for Cloudinary upload")
+  }
 
+  const { cloud_name: cloudName, api_key: apiKey, api_secret: apiSecret } =
+    cloudinary.config()
+  const missingCredentials = []
+  if (!cloudName) missingCredentials.push("CLOUDINARY_CLOUD_NAME")
+  if (!apiKey) missingCredentials.push("CLOUDINARY_API_KEY")
+  if (!apiSecret) missingCredentials.push("CLOUDINARY_API_SECRET")
+
+  if (missingCredentials.length > 0) {
+    throw new Error(
+      `Cloudinary credentials are missing: ${missingCredentials.join(", ")}. Add them to backend/.env.`
+    )
+  }
+
+  return new Promise((resolve, reject) => {
     const defaultOptions = {
       folder: "civicfix/complaints",
       resource_type: "image",

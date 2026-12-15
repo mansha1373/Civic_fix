@@ -23,9 +23,15 @@ const userSchema = new mongoose.Schema(
     },
     password: {
       type: String,
-      required: [true, "Please provide a password"],
+      // Google accounts sign in without a password
+      required: [function () { return !this.googleId }, "Please provide a password"],
       minlength: [6, "Password must be at least 6 characters long"],
       select: false // Do not include password in queries by default
+    },
+    googleId: {
+      type: String,
+      unique: true,
+      sparse: true
     },
     phone: {
       type: String,
@@ -96,6 +102,7 @@ userSchema.pre("save", async function (next) {
 
 // Instance method to compare candidate password with stored bcrypt hash
 userSchema.methods.matchPassword = async function (enteredPassword) {
+  if (!this.password) return false // Google-only account
   return await bcrypt.compare(enteredPassword, this.password)
 }
 

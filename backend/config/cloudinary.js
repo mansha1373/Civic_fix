@@ -1,10 +1,6 @@
+import "./env.js"
 import { v2 as cloudinary } from "cloudinary"
-import dotenv from "dotenv"
 
-// Ensure environment variables are loaded
-dotenv.config()
-
-// Validate that required credentials exist
 const cloudName = process.env.CLOUDINARY_CLOUD_NAME
 const apiKey = process.env.CLOUDINARY_API_KEY
 const apiSecret = process.env.CLOUDINARY_API_SECRET

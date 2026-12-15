@@ -1,5 +1,5 @@
 import React from "react"
-import { NavLink, useNavigate } from "react-router-dom"
+import { Link, NavLink, useNavigate } from "react-router-dom"
 import {
   LayoutDashboard,
   FileText,
@@ -53,7 +53,7 @@ export default function AdminSidebar({ isOpen, onClose }) {
         <div>
           {/* Brand Header */}
           <div className="p-6 border-b border-[#4A282E] flex items-center justify-between">
-            <div className="flex items-center gap-3">
+            <Link to="/" className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-[#FFD20A] text-[#281719] flex items-center justify-center font-serif font-extrabold text-xl shadow-md">
                 <ShieldCheck className="w-6 h-6 stroke-[2.5]" />
               </div>
@@ -65,7 +65,7 @@ export default function AdminSidebar({ isOpen, onClose }) {
                   Admin Console
                 </span>
               </div>
-            </div>
+            </Link>
 
             <button
               onClick={onClose}

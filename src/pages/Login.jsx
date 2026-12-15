@@ -1,3 +1,4 @@
+
 import { useState } from "react"
 import AuthLayout from "./AuthLayout.jsx"
 import { TransitionLink, useWaveNavigate } from "../components/TransitionProvider.jsx"
@@ -43,6 +44,28 @@ export default function Login() {
         </>
       }
     >
+      <div style={{ textAlign: "center", marginBottom: "18px" }}>
+        <img
+          src="/civicfix-logo.webp"
+          alt="CivicFix Logo"
+          style={{
+            width: "90px",
+            height: "90px",
+            objectFit: "contain",
+            display: "block",
+            margin: "0 auto 8px"
+          }}
+        />
+        <div style={{
+          fontSize: "20px",
+          fontWeight: "800",
+          color: "#59343B",
+          letterSpacing: "1px"
+        }}>
+          CivicFix
+        </div>
+      </div>
+
       {/* Role Selection Switcher */}
       <div
         style={{
@@ -89,7 +112,7 @@ export default function Login() {
         </button>
       </div>
 
-      <GoogleButton onCredential={(cred) => { googleLogin(cred); go("/dashboard") }} />
+      <GoogleButton onCredential={async (cred) => { await googleLogin(cred); go("/dashboard") }} />
       <div className="cf-or"><span>or use email</span></div>
       <form className="cf-form" onSubmit={submit} noValidate>
         <label>Email

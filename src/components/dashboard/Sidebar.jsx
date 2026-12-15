@@ -61,7 +61,7 @@ export default function Sidebar({
       >
         {/* Sidebar Header / Brand */}
         <div className="cf-sidebar-header">
-          <Link to="/dashboard" className="cf-sidebar-brand" onClick={handleLinkClick}>
+          <Link to="/" className="cf-sidebar-brand" onClick={handleLinkClick}>
             <span className="cf-brand-text">CivicFix</span>
             <span className="cf-brand-dot">.</span>
           </Link>

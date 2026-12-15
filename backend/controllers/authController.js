@@ -1,4 +1,5 @@
 import { validationResult } from "express-validator"
+import { OAuth2Client } from "google-auth-library"
 import User from "../models/User.js"
 import { generateToken, setTokenCookie } from "../utils/generateToken.js"
 
@@ -265,3 +266,72 @@ export async function loginAdmin(req, res) {
   })
 }
 
+
+const googleClient = new OAuth2Client()
+
+/**
+ * @desc    Sign in or sign up a citizen with a Google ID token
+ * @route   POST /api/auth/google
+ * @access  Public
+ */
+export async function googleAuth(req, res) {
+  const clientId = process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID
+  if (!clientId) {
+    return res.status(500).json({ success: false, message: "Google sign-in is not configured on the server." })
+  }
+
+  const { credential } = req.body
+  if (typeof credential !== "string" || !credential) {
+    return res.status(400).json({ success: false, message: "Missing Google credential." })
+  }
+
+  // Checks Google's signature, the expiry and that the token was issued for this app
+  let payload
+  try {
+    const ticket = await googleClient.verifyIdToken({ idToken: credential, audience: clientId })
+    payload = ticket.getPayload()
+  } catch (err) {
+    console.error("[Google Auth]", err.message)
+    return res.status(401).json({ success: false, message: "Google sign-in failed. Please try again." })
+  }
+
+  if (!payload.email || !payload.email_verified) {
+    return res.status(401).json({ success: false, message: "Your Google email is not verified." })
+  }
+
+  const email = payload.email.toLowerCase()
+  let user = await User.findOne({ googleId: payload.sub })
+
+  if (!user) {
+    user = await User.findOne({ email })
+
+    if (user) {
+      // Link only when Google is the authority for this address, and never for admins
+      const authoritative = email.endsWith("@gmail.com") || Boolean(payload.hd)
+      if (user.role !== "citizen" || !authoritative || user.googleId) {
+        return res.status(403).json({ success: false, message: "Please log in with your password for this account." })
+      }
+      user.googleId = payload.sub
+      if (!user.profileImage && payload.picture) user.profileImage = payload.picture
+      await user.save()
+    } else {
+      const name = (payload.name || "").trim()
+      user = await User.create({
+        name: (name.length >= 2 ? name : "CivicFix Citizen").slice(0, 100),
+        email,
+        googleId: payload.sub,
+        profileImage: payload.picture || "",
+        role: "citizen"
+      })
+    }
+  }
+
+  if (user.role !== "citizen") {
+    return res.status(403).json({ success: false, message: "This portal is for citizen accounts only." })
+  }
+
+  const token = generateToken(user._id, user.role)
+  setTokenCookie(res, token)
+
+  res.status(200).json({ success: true, message: "Login successful", token, user: user.toSafeObject() })
+}

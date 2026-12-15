@@ -1,48 +1,124 @@
-# CivicFix (React + Vite)
+# CivicFix – Citizen Issue Reporting Platform
 
-Landing page for the CivicFix citizen issue-reporting project.
+CivicFix is a web-based platform that enables citizens to report civic issues such as potholes, damaged roads, waste accumulation, and drainage problems. It helps streamline complaint reporting and makes civic issue tracking more accessible.
 
-## Run in VS Code
-1. Install Node.js 18+ from https://nodejs.org
-2. Unzip, then in VS Code: **File > Open Folder** > `civicfix`
-3. Open the terminal (**Ctrl + `**) and run:
-   ```
-   npm install
-   npm run dev
-   ```
-4. Open the link shown (usually http://localhost:5173)
+## Tech Stack
 
-`npm run build` makes a production build in `dist/`.
+**Frontend**
+- React.js
+- Vite
+- JavaScript
+- Tailwind CSS
 
-## Structure
+**Backend**
+- Node.js
+- Express.js
+- MongoDB Atlas
+- JWT Authentication
+- Google OAuth 2.0
+
+**Additional Integrations**
+- Google Sign-In
+- Cloudinary (complaint image uploads)
+
+## Features
+
+- **User Authentication:** Register and log in using email/password.
+- **Google Authentication:** Secure sign-in using Google OAuth 2.0.
+- **Issue Reporting:** Submit civic complaints with descriptions and relevant details.
+- **Complaint Tracking:** Track submitted complaints through the dashboard.
+- **Interactive Map:** Explore civic improvement data across different sectors.
+- **Responsive UI:** Accessible interface for different screen sizes.
+
+## Project Structure
+
+```text
+Civic_fix/
+├── backend/
+│   ├── server.js
+│   ├── package.json
+│   └── ...
+├── public/
+├── src/
+│   ├── auth/
+│   ├── components/
+│   ├── data/
+│   ├── hooks/
+│   ├── pages/
+│   ├── styles/
+│   ├── App.jsx
+│   └── main.jsx
+├── .env.example
+├── package.json
+└── README.md
 ```
-index.html            page shell + Google Fonts
-src/main.jsx          entry point
-src/App.jsx           page layout
-src/config.js         headline, links, image URLs (edit here)
-src/pages/            Home, Login (/auth), Signup (/signup), Dashboard (/dashboard)
-src/components/       Navbar, Hero, Steps, Impact, ImpactMap, Footer, TransitionProvider (wave)
-src/auth/             AuthContext (localStorage demo login)
-src/data/             steps, stats, demo reports
-src/hooks/            scroll animations (GSAP + Lenis), banner parallax
-src/styles/             civicfix.css motion.css, footer.css, auth.css (wave + login)
+
+## Getting Started
+
+### Prerequisites
+- Node.js 18 or later
+- npm
+- MongoDB Atlas account
+- Google Cloud project
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/mansha1373/Civic_fix.git
+cd Civic_fix
 ```
-Note: the three images (banner, pines, clouds) load from framerusercontent.com. To host them yourself, put them in `public/` and change the paths in `src/config.js`.
 
-## Login / Signup
-Works without a server: accounts are saved in the browser's localStorage (demo only). To use a real backend, replace `signup()` and `login()` in `src/auth/AuthContext.jsx` with API calls.
-If you deploy to a static host, add a rewrite so every path serves `index.html` (needed for /auth, /signup).
+### 2. Install Frontend Dependencies
 
-## Google sign-in (setup, 3 minutes)
-The "Continue with Google" button on /auth and /signup needs your own Google Client ID (free):
-1. Go to https://console.cloud.google.com > create/select a project > **APIs & Services > Credentials**.
-2. **Create credentials > OAuth client ID > Web application**.
-3. Under **Authorized JavaScript origins** add `http://localhost:5173` (and your live site URL when deployed).
-4. Copy the Client ID, then copy `.env.example` to `.env` and paste it:
-   `VITE_GOOGLE_CLIENT_ID=123...apps.googleusercontent.com`
-5. Restart `npm run dev`. After Google login you land on the dashboard saying **Welcome, <your name>**.
-If the app's OAuth consent screen is in "Testing" mode, add your Gmail under **Test users**.
-Note: the demo trusts the Google token in the browser. For production, verify it on your backend.
+```bash
+npm install
+```
 
-## Map
-Click any sector to see how much has improved there: overall %, roads / waste / drainage / lights, before vs now, and average fix time. The buttons above the map recolour it by category. Data is illustrative, edit `src/data/areas.js`.
+### 3. Configure Frontend Environment
+
+Create a `.env` file in the project root:
+
+```env
+VITE_GOOGLE_CLIENT_ID=your_google_client_id
+```
+
+### 4. Configure Backend
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside the `backend` directory. Configure the required environment variables using `backend/.env.example`.
+
+Make sure to configure:
+- MongoDB Atlas connection string
+- Google OAuth Client ID
+- Cloudinary credentials (if image uploads are enabled)
+
+### 5. Start the Backend
+
+From the `backend` directory:
+
+```bash
+npm run dev
+```
+
+### 6. Start the Frontend
+
+Open another terminal in the project root:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed by Vite, usually `http://localhost:5173` or `http://localhost:5174`.
+
+## Google OAuth Configuration
+
+CivicFix supports Google Sign-In through Google OAuth 2.0.
+
+1. Open the [Google Cloud Console](https://console.cloud.google.com/).
+2. Create or select your Google Cloud project.
+3. Configure the OAuth consent screen.
+4. Create an OAuth Client ID with the Web Application

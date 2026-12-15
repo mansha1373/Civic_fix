@@ -119,29 +119,19 @@ export function AuthProvider({ children }) {
   }
 
   /**
-   * Google Identity Services login
+   * Google sign-in: the backend verifies the token and starts the session
    */
-  const googleLogin = (credential) => {
-    try {
-      const b64 = credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")
-      const json = decodeURIComponent(
-        atob(b64)
-          .split("")
-          .map((c) => "%" + c.charCodeAt(0).toString(16).padStart(2, "0"))
-          .join("")
-      )
-      const p = JSON.parse(json)
-      const googleUser = {
-        id: `google_${Date.now()}`,
-        name: p.name || p.email.split("@")[0],
-        email: p.email,
-        picture: p.picture,
-        role: "citizen"
+  const googleLogin = async (credential) => {
+    const res = await api.post("/auth/google", { credential })
+
+    if (res.data?.success && res.data?.user) {
+      if (res.data.token) {
+        localStorage.setItem("civicfix_token", res.data.token)
       }
-      setUser(googleUser)
-    } catch (err) {
-      console.error("[AuthContext] Google credential parsing error:", err)
+      setUser(res.data.user)
+      return res.data.user
     }
+    throw new Error(res.data?.message || "Google sign-in failed")
   }
 
   return (

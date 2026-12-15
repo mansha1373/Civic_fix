@@ -22,3 +22,17 @@ backend/.data/
 .cache/
 backend/.cache/
 
+# Environment variables
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Build files
+dist/
+
