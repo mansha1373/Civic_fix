@@ -45,17 +45,6 @@ export default function Login() {
       }
     >
       <div style={{ textAlign: "center", marginBottom: "18px" }}>
-        <img
-          src="/civicfix-logo.webp"
-          alt="CivicFix Logo"
-          style={{
-            width: "90px",
-            height: "90px",
-            objectFit: "contain",
-            display: "block",
-            margin: "0 auto 8px"
-          }}
-        />
         <div style={{
           fontSize: "20px",
           fontWeight: "800",
