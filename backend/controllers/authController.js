@@ -275,7 +275,8 @@ const googleClient = new OAuth2Client()
  * @access  Public
  */
 export async function googleAuth(req, res) {
-  const clientId = process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID
+  const rawClientId = (process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || "").trim()
+  const clientId = /^your[-_]/i.test(rawClientId) ? "" : rawClientId
   if (!clientId) {
     return res.status(500).json({ success: false, message: "Google sign-in is not configured on the server." })
   }

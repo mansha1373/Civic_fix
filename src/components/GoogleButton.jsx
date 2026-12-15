@@ -26,7 +26,8 @@ export default function GoogleButton({ onCredential }) {
   const handler = useRef(onCredential)
   handler.current = onCredential
   const [error, setError] = useState("")
-  const id = config.googleClientId
+  const rawId = (config.googleClientId || "").trim()
+  const id = /^your[-_]/i.test(rawId) ? "" : rawId
 
   useEffect(() => {
     if (!id) return
@@ -53,7 +54,7 @@ export default function GoogleButton({ onCredential }) {
   if (!id) {
     return (
       <div className="cf-google">
-        <button type="button" className="cf-google-fallback" onClick={() => setError("Google sign-in needs a Client ID. Add VITE_GOOGLE_CLIENT_ID to a .env file and restart (steps are in the README).")}>
+        <button type="button" className="cf-google-fallback" onClick={() => setError("Google sign-in needs a valid Google OAuth Client ID. Set VITE_GOOGLE_CLIENT_ID in .env and GOOGLE_CLIENT_ID in backend/.env, then restart.")}>
           <GoogleLogo /> Continue with Google
         </button>
         {error && <p className="cf-error" role="alert">{error}</p>}
