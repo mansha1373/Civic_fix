@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react"
+import { Link } from "react-router-dom"
 import {
   Share2,
   Copy,
@@ -244,15 +245,27 @@ export default function ShareComplaintModal({ isOpen, onClose, complaint }) {
                   onFocus={(e) => e.target.select()}
                   aria-label="Public Tracking Link"
                 />
-                <a
-                  href={publicUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cf-share-preview-link"
-                  title="Open tracking page in a new tab"
-                >
-                  <ExternalLink size={15} />
-                </a>
+                {shareData?.token ? (
+                  <Link
+                    to={`/track/${shareData.token}`}
+                    onClick={onClose}
+                    className="cf-share-preview-link"
+                    title="Open tracking page"
+                    aria-label="Open public tracking page"
+                  >
+                    <ExternalLink size={15} />
+                  </Link>
+                ) : (
+                  <a
+                    href={publicUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cf-share-preview-link"
+                    title="Open tracking page in a new tab"
+                  >
+                    <ExternalLink size={15} />
+                  </a>
+                )}
               </div>
 
               {copyMessage && (

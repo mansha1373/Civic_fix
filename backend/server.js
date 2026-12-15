@@ -17,8 +17,14 @@ import { notFound, errorHandler } from "./middleware/errorMiddleware.js"
 const app = express()
 const PORT = process.env.PORT || 5001
 
-// Security headers with Helmet
-app.use(helmet())
+// Security headers with Helmet (disable HSTS / upgrade-insecure-requests in local HTTP dev)
+const isProduction = process.env.NODE_ENV === "production"
+app.use(
+  helmet({
+    hsts: isProduction ? undefined : false,
+    contentSecurityPolicy: isProduction ? undefined : false
+  })
+)
 
 // Cross-Origin Resource Sharing (CORS) Configuration
 const allowedOrigins = [
