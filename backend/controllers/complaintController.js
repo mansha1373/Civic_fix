@@ -59,6 +59,23 @@ export async function createComplaint(req, res) {
     image
   } = req.body
 
+  const trimmedTitle = String(title || "").trim()
+  const trimmedDescription = String(description || "").trim()
+
+  if (!trimmedTitle || !/[A-Za-z]/.test(trimmedTitle)) {
+    return res.status(400).json({
+      success: false,
+      message: "Please enter a meaningful complaint title containing at least one alphabet."
+    })
+  }
+
+  if (!trimmedDescription || !/[A-Za-z]/.test(trimmedDescription)) {
+    return res.status(400).json({
+      success: false,
+      message: "Please enter a meaningful description containing at least one alphabet."
+    })
+  }
+
   const complaintId = await generateUniqueComplaintId()
   const department =
     DEPARTMENT_MAPPING[categoryKey] ||
@@ -423,7 +440,7 @@ export async function updateComplaintStatus(req, res) {
       step: `Moved to ${targetStatus}`,
       date: formattedDate,
       done: true,
-      desc: `Status updated by administrator ${req.user?.name || "Dr. Vandana Rao"}.`,
+      desc: `Status updated by administrator ${req.user?.name || "Vandana Rao"}.`,
       adminRemarks: remarks || `Status marked as ${targetStatus}`
     })
   }
@@ -432,7 +449,7 @@ export async function updateComplaintStatus(req, res) {
   if (remarks) {
     complaint.officialRemarks.push({
       id: `rem-${Date.now()}`,
-      author: req.user?.name || "Dr. Vandana Rao (MCC Admin)",
+      author: req.user?.name || "Vandana Rao (MCC Admin)",
       role: "Municipal Authority",
       date: `${formattedDate}, ${now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}`,
       message: remarks

@@ -1,0 +1,357 @@
+<mxfile host="app.diagrams.net" agent="CivicFix-Architect">
+  <diagram id="civicfix-usecase-01" name="UML Use Case Diagram - CivicFix">
+    <mxGraphModel dx="1785" dy="2558" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1160" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-banner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=2;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 18px; color: rgb(40, 23, 25);&quot;&gt;CivicFix — Civic Issue Reporting &amp;amp; Municipal Grievance Redressal Platform&lt;/b&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="85" width="1100" x="280" y="-70" as="geometry" />
+        </mxCell>
+        <mxCell id="system-boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF8;strokeColor=#59343B;strokeWidth=2.5;verticalAlign=top;align=center;spacingTop=10;container=0;" value="&lt;b style=&quot;font-size:15px; color:#59343B;&quot;&gt;CivicFix System Boundary (React 18 SPA + Node/Express REST API + MongoDB Atlas)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="1090" width="1090" x="290" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg-auth" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF6E4;strokeColor=#D9C9A8;strokeWidth=1;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;" value="&lt;b style=&quot;font-size:11px; color:#59343B;&quot;&gt;1. Authentication &amp;amp; Account Module (/api/auth/*)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="195" width="1000" x="330" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg-citizen" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3FAF5;strokeColor=#B7DEC2;strokeWidth=1;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;" value="&lt;font color=&quot;#1e5c31&quot;&gt;&lt;span style=&quot;font-size: 11px;&quot;&gt;&lt;b&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/span&gt;&lt;/font&gt;&lt;b style=&quot;font-size: 11px; color: rgb(30, 92, 49);&quot;&gt;2. Citizen Grievance, Map &amp;amp; Notification Module (/api/complaints/*, /api/notifications/*)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="358" width="1005" x="330" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg-admin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF3F4;strokeColor=#DFC2C6;strokeWidth=1;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;&lt;b style=&quot;font-size: 11px; color: rgb(89, 52, 59);&quot;&gt;3. Municipal Administration &amp;amp; Redressal Module (/api/admin/*, /api/complaints/*)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="375" width="1000" x="335" y="731" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-visitor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFD20A;strokeColor=#59343B;strokeWidth=2;fontColor=#281719;" value="&lt;b&gt;Public Visitor&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Unauthenticated)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="85" width="45" x="105" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-citizen" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFD20A;strokeColor=#59343B;strokeWidth=2;fontColor=#281719;" value="&lt;b&gt;Citizen&lt;/b&gt;&lt;br&gt;&lt;i&gt;(role: &quot;citizen&quot;)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="85" width="45" x="105" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-cloudinary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#1E3A8A;" value="&amp;laquo;external system&amp;raquo;&lt;br&gt;&lt;b&gt;Cloudinary CDN&lt;/b&gt;&lt;br&gt;(civicfix/complaints)" vertex="1">
+          <mxGeometry height="70" width="185" x="1395" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-osm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C05621;strokeWidth=2;fontColor=#7C2D12;" value="&amp;laquo;external system&amp;raquo;&lt;br&gt;&lt;b&gt;OpenStreetMap&lt;/b&gt;&lt;br&gt;(Leaflet Tile API)" vertex="1">
+          <mxGeometry height="70" width="185" x="1395" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-mongodb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF5EE;strokeColor=#1E5C31;strokeWidth=2;fontColor=#1E5C31;" value="&amp;laquo;external system&amp;raquo;&lt;br&gt;&lt;b&gt;MongoDB Atlas&lt;/b&gt;&lt;br&gt;(CivicFixCluster / test)" vertex="1">
+          <mxGeometry height="70" width="185" x="1395" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#59343B;strokeColor=#281719;strokeWidth=2;fontColor=#281719;" value="&lt;b&gt;Municipal&lt;br&gt;Administrator&lt;/b&gt;&lt;br&gt;&lt;i&gt;(role: &quot;admin&quot;)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="85" width="45" x="1475" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-00" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" value="&lt;b&gt;Browse Public Landing Page&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;(Steps Carousel &amp;amp; Overview)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="180" x="350" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-01" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" value="&lt;b&gt;Register Citizen Account&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;POST /api/auth/register&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="180" x="350" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-02" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" value="&lt;b&gt;Authenticate Citizen&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;POST /api/auth/login&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="180" x="590" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-02b" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;strokeWidth=1.5;dashed=1;" value="&lt;b&gt;Sign In via Google&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;(Client-Side JWT Decode)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="180" x="590" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-04" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" value="&lt;b&gt;Manage Profile &amp;amp; Settings&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;PUT /api/auth/profile, /settings&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="195" x="840" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" value="&lt;b&gt;Log Out &amp;amp; Clear Session&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;POST /api/auth/logout&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="195" x="840" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" value="&lt;b&gt;Authenticate Municipal Admin&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;POST /api/auth/admin-login&lt;/span&gt;" vertex="1">
+          <mxGeometry height="58" width="200" x="1100" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-06" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E5C31;strokeWidth=1.8;" value="&lt;b&gt;Submit Civic Complaint&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;POST /api/complaints&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="185" x="355" y="391" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-07" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" value="&lt;b&gt;Upload Photo Evidence&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Multer + Cloudinary Stream&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="190" x="660" y="391" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-08" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;strokeWidth=1.5;dashed=1;" value="&lt;b&gt;AI Category Suggestion&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;(Client-Side Filename Sim)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="980" y="391" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E5C31;strokeWidth=1.5;" value="&lt;b&gt;Track My Reports &amp;amp; Timeline&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;GET /api/complaints/my, /:id&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="190" x="355" y="486" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-09" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C05621;strokeWidth=1.5;" value="&lt;b&gt;Pin Location on Map&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Leaflet Coordinates &amp;amp; Ward&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="190" x="660" y="486" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=1.5;" value="&lt;b&gt;Dispatch System Notification&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Auto Citizen &amp;amp; Admin Alerts&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="200" x="980" y="486" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E5C31;strokeWidth=1.5;" value="&lt;b&gt;View Community Map &amp;amp; Impact&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;GET /api/complaints, /stats&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="195" x="355" y="571" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E5C31;strokeWidth=1.5;" value="&lt;b&gt;Manage Citizen Notifications&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;GET/PATCH/DELETE /api/notifications&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="205" x="660" y="571" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C2329;strokeWidth=1.5;dashed=1;" value="&lt;b&gt;Upvote Complaint&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;POST /api/complaints/:id/upvote&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:9px; color:#8C2329;&quot;&gt;(Backend API Ready)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="205" x="660" y="644" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-20" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" value="&lt;b&gt;Export Reports / Analytics CSV&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Client exportToCSV()&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="210" x="365" y="791" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-17" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" value="&lt;b&gt;Log Admin Complaint Ticket&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;POST /api/complaints (Modal)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="215" x="700" y="791" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-15" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.8;" value="&lt;b&gt;View &amp;amp; Filter All Complaints&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;GET /api/complaints&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="215" x="1060" y="791" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-19" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" value="&lt;b&gt;View Admin Stats &amp;amp; Analytics&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;GET /api/admin/stats + Dept Metrics&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="220" x="700" y="881" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-16" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.8;" value="&lt;b&gt;Update Status, Officer &amp;amp; Remarks&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;PATCH /api/complaints/:id/status&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="220" x="1060" y="881" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-21" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" value="&lt;b&gt;Manage Admin Notifications&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;GET/PATCH/DELETE /api/admin/notifications&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="225" x="700" y="981" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-18" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" value="&lt;b&gt;Manage Citizen Directory&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;GET /api/admin/citizens &amp;amp; Register&lt;/span&gt;" vertex="1">
+          <mxGeometry height="62" width="220" x="1060" y="981" as="geometry" />
+        </mxCell>
+        <mxCell id="e-vis-00" edge="1" parent="1" source="actor-visitor" style="endArrow=none;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;" target="uc-00">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-vis-01" edge="1" parent="1" source="actor-visitor" style="endArrow=none;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;" target="uc-01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-vis-02" edge="1" parent="1" source="actor-visitor" style="endArrow=none;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;" target="uc-02">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="230" y="145" />
+              <point x="680" y="145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-cit-02" edge="1" parent="1" source="actor-citizen" style="endArrow=none;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.5;" target="uc-02">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="245" y="460" />
+              <point x="245" y="335" />
+              <point x="565" y="335" />
+              <point x="565" y="189" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-cit-02b" edge="1" parent="1" source="actor-citizen" style="endArrow=none;html=1;rounded=1;strokeColor=#6B7280;strokeWidth=1.3;dashed=1;" target="uc-02b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="260" y="470" />
+              <point x="260" y="343" />
+              <point x="550" y="343" />
+              <point x="550" y="274" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-cit-04" edge="1" parent="1" source="actor-citizen" style="endArrow=none;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.4;" target="uc-04">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="215" y="450" />
+              <point x="215" y="114" />
+              <point x="938" y="114" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-cit-05" edge="1" parent="1" source="actor-citizen" style="endArrow=none;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.4;" target="uc-05">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="275" y="485" />
+              <point x="275" y="330" />
+              <point x="938" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-cit-06" edge="1" parent="1" source="actor-citizen" style="endArrow=none;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.6;" target="uc-06">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cit-10" edge="1" parent="1" source="actor-citizen" style="endArrow=none;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.6;" target="uc-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cit-11" edge="1" parent="1" source="actor-citizen" style="endArrow=none;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.6;" target="uc-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cit-14" edge="1" parent="1" source="actor-citizen" style="endArrow=none;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.5;" target="uc-14">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="255" y="545" />
+              <point x="255" y="642" />
+              <point x="605" y="642" />
+              <point x="605" y="595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-cit-12" edge="1" parent="1" source="actor-citizen" style="endArrow=none;html=1;rounded=1;strokeColor=#8C2329;strokeWidth=1.3;dashed=1;" target="uc-12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="235" y="560" />
+              <point x="235" y="668" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-adm-03" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.6;" target="uc-03">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1635" y="865" />
+              <point x="1635" y="189" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-adm-04" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.4;" target="uc-04">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1620" y="850" />
+              <point x="1620" y="114" />
+              <point x="960" y="114" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-adm-05" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.4;" target="uc-05">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1605" y="835" />
+              <point x="1605" y="274" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-adm-17" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;" target="uc-17">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1410" y="845" />
+              <point x="1410" y="732" />
+              <point x="807" y="732" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-adm-15" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.6;" target="uc-15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1395" y="855" />
+              <point x="1395" y="795" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-adm-16" edge="1" parent="1" style="endArrow=none;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1460" y="910" as="sourcePoint" />
+            <mxPoint x="1280.2001766201115" y="910.2697064064714" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-adm-19" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;" target="uc-19">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1410" y="905" />
+              <point x="1410" y="936" />
+              <point x="985" y="936" />
+              <point x="985" y="886" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-adm-18" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;" target="uc-18">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1395" y="915" />
+              <point x="1395" y="986" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-adm-21" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;" target="uc-21">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1430" y="925" />
+              <point x="1430" y="1065" />
+              <point x="812" y="1065" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inc-06-07" edge="1" parent="1" source="uc-06" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.4;fontColor=#1E5C31;fontStyle=1;" target="uc-07" value="&amp;laquo;include&amp;raquo;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-06-09" edge="1" parent="1" source="uc-06" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.4;fontColor=#1E5C31;fontStyle=1;" target="uc-09" value="&amp;laquo;include&amp;raquo;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-06-13" edge="1" parent="1" source="uc-06" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.4;fontColor=#59343B;fontStyle=1;" target="uc-13" value="&amp;laquo;include&amp;raquo;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="520" y="462" />
+              <point x="935" y="462" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-08-07" edge="1" parent="1" source="uc-08" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#6B7280;strokeWidth=1.4;fontColor=#4B5563;fontStyle=1;" target="uc-07" value="&amp;laquo;extend&amp;raquo;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-16-13" edge="1" parent="1" source="uc-16" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.4;fontColor=#59343B;fontStyle=1;" target="uc-13" value="&amp;laquo;include&amp;raquo;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1308" y="886" />
+              <point x="1308" y="511" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-20-15" edge="1" parent="1" source="uc-20" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.4;fontColor=#59343B;fontStyle=1;" target="uc-15" value="&amp;laquo;extend&amp;raquo;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="470" y="742" />
+              <point x="1167" y="742" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-20-19" edge="1" parent="1" source="uc-20" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.4;fontColor=#59343B;fontStyle=1;" target="uc-19" value="&amp;laquo;extend&amp;raquo;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-ggl" edge="1" parent="1" source="uc-02b" style="endArrow=open;endSize=8;html=1;rounded=1;strokeColor=#4B5563;strokeWidth=1.4;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="805" y="274" />
+              <point x="805" y="318" />
+              <point x="1365" y="318" />
+              <point x="1365" y="270" />
+            </Array>
+            <mxPoint x="NaN" y="305" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-cld" edge="1" parent="1" source="uc-07" style="endArrow=open;endSize=8;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.4;dashed=1;" target="actor-cloudinary">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="755" y="366" />
+              <point x="1365" y="366" />
+              <point x="1365" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-osm-1" edge="1" parent="1" source="uc-09" style="endArrow=open;endSize=8;html=1;rounded=1;strokeColor=#C05621;strokeWidth=1.4;dashed=1;" target="actor-osm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="755" y="550" />
+              <point x="1365" y="550" />
+              <point x="1365" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-osm-2" edge="1" parent="1" source="uc-11" style="endArrow=open;endSize=8;html=1;rounded=1;strokeColor=#C05621;strokeWidth=1.4;dashed=1;" target="actor-osm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="615" y="596" />
+              <point x="615" y="555" />
+              <point x="1375" y="555" />
+              <point x="1375" y="518" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-mdb-1" edge="1" parent="1" source="uc-13" style="endArrow=open;endSize=8;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.4;dashed=1;" target="actor-mongodb">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1250" y="525" />
+              <point x="1250" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext-mdb-2" edge="1" parent="1" source="uc-16" style="endArrow=open;endSize=8;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.4;dashed=1;" target="actor-mongodb">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1325" y="896" />
+              <point x="1325" y="625" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -28,6 +28,7 @@ export default function AdminStatCard({
   title,
   count,
   change,
+  subtitle,
   isPositive,
   icon: IconComponent,
   variant = "burgundy"
@@ -51,19 +52,25 @@ export default function AdminStatCard({
         {count}
       </h3>
 
-      {change && (
-        <p
-          className={`text-[11px] font-bold mt-2 flex items-center gap-1 ${
-            isPositive ? "text-[#1E5C31]" : "text-[#93272C]"
-          }`}
-        >
-          {isPositive ? (
-            <TrendingUp className="w-3.5 h-3.5" />
-          ) : (
-            <TrendingDown className="w-3.5 h-3.5" />
-          )}
-          <span>{change} vs last month</span>
+      {subtitle ? (
+        <p className="text-[11px] font-semibold mt-2 text-[#695154]">
+          {subtitle}
         </p>
+      ) : (
+        change && (
+          <p
+            className={`text-[11px] font-bold mt-2 flex items-center gap-1 ${
+              isPositive ? "text-[#1E5C31]" : "text-[#93272C]"
+            }`}
+          >
+            {isPositive ? (
+              <TrendingUp className="w-3.5 h-3.5" />
+            ) : (
+              <TrendingDown className="w-3.5 h-3.5" />
+            )}
+            <span>{change}</span>
+          </p>
+        )
       )}
     </div>
   )

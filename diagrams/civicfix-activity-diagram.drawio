@@ -1,0 +1,445 @@
+<mxfile host="app.diagrams.net" agent="CivicFix-Architect" pages="2">
+  <diagram id="civicfix-act-complaint" name="1. Complaint Lifecycle Activity Diagram">
+    <mxGraphModel dx="2390" dy="1258" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1260" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="act1-title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=2;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 18px; color: rgb(40, 23, 25);&quot;&gt;CivicFix — UML Activity Diagram (Part 1: End-to-End Complaint Submission &amp;amp; Redressal Lifecycle)&lt;/b&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="1840" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6FBF7;strokeColor=#1E5C31;strokeWidth=1.8;verticalAlign=top;align=center;spacingTop=10;" value="&lt;b style=&quot;font-size:13px; color:#1E5C31;&quot;&gt;Citizen (Browser UI)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="1080" width="350" x="30" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=1.8;verticalAlign=top;align=center;spacingTop=10;" value="&lt;b style=&quot;font-size:13px; color:#1E3A8A;&quot;&gt;Frontend SPA (React + Services)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="1080" width="370" x="380" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDFBF7;strokeColor=#59343B;strokeWidth=1.8;verticalAlign=top;align=center;spacingTop=10;" value="&lt;b style=&quot;font-size:13px; color:#59343B;&quot;&gt;Express API &amp;amp; Controllers&lt;/b&gt;" vertex="1">
+          <mxGeometry height="1080" width="400" x="750" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFDF5;strokeColor=#B45309;strokeWidth=1.8;verticalAlign=top;align=center;spacingTop=10;" value="&lt;b style=&quot;font-size:13px; color:#B45309;&quot;&gt;Cloudinary CDN &amp;amp; MongoDB Atlas&lt;/b&gt;" vertex="1">
+          <mxGeometry height="1080" width="350" x="1150" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBF3F4;strokeColor=#59343B;strokeWidth=1.8;verticalAlign=top;align=center;spacingTop=10;" value="&lt;b style=&quot;font-size:13px; color:#59343B;&quot;&gt;Municipal Administrator&lt;/b&gt;" vertex="1">
+          <mxGeometry height="1080" width="370" x="1500" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="lh-line" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#59343B;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="135" as="sourcePoint" />
+            <mxPoint x="1870" y="135" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n-start" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#281719;strokeColor=#281719;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="192" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="n-open" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E5C31;strokeWidth=1.8;" value="&lt;b&gt;Open Report Issue Page&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;(/dashboard/report)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="50" width="210" x="100" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="n-photo" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E5C31;strokeWidth=1.8;" value="&lt;b&gt;Select Photos (1–5) &amp;amp; Pin Map&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;ImageUploader + LocationPicker&lt;/span&gt;" vertex="1">
+          <mxGeometry height="55" width="220" x="95" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="n-fill" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E5C31;strokeWidth=1.8;" value="&lt;b&gt;Enter Title, Description,&lt;br&gt;Category &amp;amp; Urgency&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="220" x="95" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="n-submit" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFD20A;strokeColor=#59343B;strokeWidth=1.8;" value="&lt;b&gt;Click Submit Complaint&lt;/b&gt;" vertex="1">
+          <mxGeometry height="45" width="190" x="110" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="n-cit-track" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#EBF5EE;strokeColor=#1E5C31;strokeWidth=1.8;" value="&lt;b&gt;Receive Ticket CF-YYYY-XXXX &amp;amp;&lt;br&gt;Track 4-Stage Timeline / Alerts&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;(MyReports / ReportDetails)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="240" x="85" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="n-ai-sim" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;strokeWidth=1.5;dashed=1;" value="&lt;b&gt;Run simulateAiCategoryAnalysis()&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;(Client-Side Filename Hint — 750ms)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="55" width="240" x="445" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="n-ai-card" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;strokeWidth=1.5;dashed=1;" value="&lt;b&gt;Show AI Suggestion Card&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Citizen may apply suggested category&lt;/span&gt;" vertex="1">
+          <mxGeometry height="50" width="240" x="445" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="n-val-form" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.8;" value="&lt;b&gt;validateForm()&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;photos≥1, title≥5, desc≥15&lt;/span&gt;" vertex="1">
+          <mxGeometry height="55" width="210" x="460" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="d-val-form" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=10.5;" value="&lt;b&gt;Form&lt;br&gt;Valid?&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="90" x="520" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="n-val-err" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FAECEE;strokeColor=#8C2329;strokeWidth=1.5;" value="&lt;b&gt;Display Field Errors&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="160" x="405" y="695" as="geometry" />
+        </mxCell>
+        <mxCell id="n-post-api" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;" value="&lt;b&gt;Build FormData &amp;amp; Send&lt;br&gt;POST /api/complaints&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;(civicfixService + Axios JWT)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="230" x="465" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="n-mw-check" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.8;" value="&lt;b&gt;protect() + uploadPhotos() +&lt;br&gt;express-validator&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="230" x="835" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="d-mw-ok" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=1.8;fontSize=10;" value="&lt;b&gt;JWT &amp;amp;&lt;br&gt;Input OK?&lt;/b&gt;" vertex="1">
+          <mxGeometry height="75" width="100" x="900" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="n-err-res" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FAECEE;strokeColor=#8C2329;strokeWidth=1.6;" value="&lt;b&gt;Return HTTP 400 / 401&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="155" x="770" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="fork-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#281719;strokeColor=#281719;" value="" vertex="1">
+          <mxGeometry height="8" width="270" x="815" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="n-cld-stream" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.6;" value="&lt;b&gt;uploadToCloudinary()&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Stream Multer buffers&lt;/span&gt;" vertex="1">
+          <mxGeometry height="50" width="165" x="965" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="n-gen-ticket" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.6;" value="&lt;b&gt;Generate CF-YYYY-XXXX,&lt;br&gt;Map Dept &amp;amp; 4-Stage Timeline&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="185" x="765" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="join-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#281719;strokeColor=#281719;" value="" vertex="1">
+          <mxGeometry height="8" width="270" x="815" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="n-be-save" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E5C31;strokeWidth=1.8;" value="&lt;b&gt;Complaint.create() &amp;amp; Dispatch&lt;br&gt;2 Notifications (Citizen + Admin)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="260" x="820" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="n-be-status" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.8;" value="&lt;b&gt;updateComplaintStatus()&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Verify Admin Role, Update Timeline,&lt;br&gt;Remarks &amp;amp; Create Citizen Notification&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="270" x="815" y="925" as="geometry" />
+        </mxCell>
+        <mxCell id="n-cld-store" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;" value="&lt;b&gt;Cloudinary CDN&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Store in civicfix/complaints&lt;br&gt;Return secure_url[]&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="230" x="1210" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="n-db-insert" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#EBF5EE;strokeColor=#1E5C31;strokeWidth=1.8;" value="&lt;b&gt;MongoDB Atlas&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Insert into complaints &amp;amp;&lt;br&gt;notifications collections&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="230" x="1210" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="n-db-update" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#EBF5EE;strokeColor=#1E5C31;strokeWidth=1.8;" value="&lt;b&gt;MongoDB Atlas&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Persist Status, Timeline, Remarks&lt;br&gt;&amp;amp; Citizen Notification&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="230" x="1210" y="925" as="geometry" />
+        </mxCell>
+        <mxCell id="n-adm-recv" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.8;" value="&lt;b&gt;View Admin Alert &amp;amp;&lt;br&gt;Complaints Queue&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;(AdminDashboard / AdminComplaints)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="250" x="1560" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="n-adm-inspect" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.8;" value="&lt;b&gt;Inspect Photo Evidence, Map &amp;amp;&lt;br&gt;Assign Field Officer / Remarks&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="250" x="1560" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="n-adm-patch" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFD20A;strokeColor=#59343B;strokeWidth=1.8;" value="&lt;b&gt;Update Status&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;PATCH /api/complaints/:id/status&lt;/span&gt;" vertex="1">
+          <mxGeometry height="55" width="230" x="1570" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="d-term-status" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=1.8;fontSize=10;" value="&lt;b&gt;Status ==&lt;br&gt;Resolved /&lt;br&gt;Rejected?&lt;/b&gt;" vertex="1">
+          <mxGeometry height="85" width="110" x="1630" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="n-final-outer" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#281719;strokeWidth=2.5;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="1669" y="1115" as="geometry" />
+        </mxCell>
+        <mxCell id="n-final-inner" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#281719;strokeColor=#281719;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="1676" y="1122" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="n-start" style="endArrow=classic;html=1;strokeColor=#1E5C31;strokeWidth=1.6;" target="n-open">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="n-open" style="endArrow=classic;html=1;strokeColor=#1E5C31;strokeWidth=1.6;" target="n-photo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="n-photo" style="endArrow=classic;html=1;rounded=1;strokeColor=#6B7280;strokeWidth=1.4;dashed=1;fontSize=9.5;labelBackgroundColor=#FFFFFF;" target="n-ai-sim" value="onFirstPhoto">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="n-ai-sim" style="endArrow=classic;html=1;strokeColor=#6B7280;strokeWidth=1.4;dashed=1;" target="n-ai-card">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="n-photo" style="endArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.6;" target="n-fill">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5b" edge="1" parent="1" source="n-ai-card" style="endArrow=classic;html=1;rounded=1;strokeColor=#6B7280;strokeWidth=1.3;dashed=1;fontSize=9.5;labelBackgroundColor=#FFFFFF;" target="n-fill" value="optional apply">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="565" y="447" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f6" edge="1" parent="1" source="n-fill" style="endArrow=classic;html=1;strokeColor=#1E5C31;strokeWidth=1.6;" target="n-submit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" edge="1" parent="1" source="n-submit" style="endArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.6;" target="n-val-form">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f8" edge="1" parent="1" source="n-val-form" style="endArrow=classic;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;" target="d-val-form">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f9" edge="1" parent="1" source="d-val-form" style="endArrow=classic;html=1;rounded=1;strokeColor=#8C2329;strokeWidth=1.5;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" target="n-val-err" value="[No]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="485" y="625" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f9b" edge="1" parent="1" source="n-val-err" style="endArrow=classic;html=1;rounded=1;strokeColor=#8C2329;strokeWidth=1.4;" target="n-fill">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="350" y="716" />
+              <point x="350" y="447" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f10" edge="1" parent="1" source="d-val-form" style="endArrow=classic;html=1;strokeColor=#1E5C31;strokeWidth=1.8;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" target="n-post-api" value="[Yes]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f11" edge="1" parent="1" source="n-post-api" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.8;" target="n-mw-check">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="725" y="805" />
+              <point x="725" y="237" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f12" edge="1" parent="1" source="n-mw-check" style="endArrow=classic;html=1;strokeColor=#59343B;strokeWidth=1.6;" target="d-mw-ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13" edge="1" parent="1" source="d-mw-ok" style="endArrow=classic;html=1;rounded=1;strokeColor=#8C2329;strokeWidth=1.5;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" target="n-err-res" value="[No]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="847" y="332" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f14" edge="1" parent="1" source="d-mw-ok" style="endArrow=classic;html=1;strokeColor=#1E5C31;strokeWidth=1.8;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" target="fork-1" value="[Yes]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f15a" edge="1" parent="1" source="fork-1" style="endArrow=classic;html=1;strokeColor=#59343B;strokeWidth=1.6;" target="n-gen-ticket">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f15b" edge="1" parent="1" source="fork-1" style="endArrow=classic;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;" target="n-cld-stream">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f16a" edge="1" parent="1" source="n-cld-stream" style="endArrow=classic;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;" target="n-cld-store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f16b" edge="1" parent="1" source="n-cld-store" style="endArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.6;" target="join-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1325" y="599" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f16c" edge="1" parent="1" source="n-gen-ticket" style="endArrow=classic;html=1;strokeColor=#59343B;strokeWidth=1.6;" target="join-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f17" edge="1" parent="1" source="join-1" style="endArrow=classic;html=1;strokeColor=#1E5C31;strokeWidth=1.8;" target="n-be-save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f18" edge="1" parent="1" source="n-be-save" style="endArrow=classic;html=1;strokeColor=#1E5C31;strokeWidth=1.8;" target="n-db-insert">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f19a" edge="1" parent="1" source="n-db-insert" style="endArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.6;fontSize=10;labelBackgroundColor=#FFFFFF;" target="n-cit-track" value="201 Created">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1325" y="750" />
+              <point x="205" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f19b" edge="1" parent="1" source="n-db-insert" style="endArrow=classic;html=1;strokeColor=#59343B;strokeWidth=1.8;fontSize=10;labelBackgroundColor=#FFFFFF;" target="n-adm-recv" value="Admin Alert">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f20" edge="1" parent="1" source="n-adm-recv" style="endArrow=classic;html=1;strokeColor=#59343B;strokeWidth=1.6;" target="n-adm-inspect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f21" edge="1" parent="1" source="n-adm-inspect" style="endArrow=classic;html=1;strokeColor=#59343B;strokeWidth=1.6;" target="n-adm-patch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f22" edge="1" parent="1" source="n-adm-patch" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.8;" target="n-be-status">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1685" y="905" />
+              <point x="950" y="905" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f23" edge="1" parent="1" source="n-be-status" style="endArrow=classic;html=1;strokeColor=#1E5C31;strokeWidth=1.8;" target="n-db-update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f24a" edge="1" parent="1" source="n-db-update" style="endArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.6;fontSize=10;labelBackgroundColor=#FFFFFF;" target="n-cit-track" value="Citizen Status Notification">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1325" y="1057" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f24b" edge="1" parent="1" source="n-db-update" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.6;" target="d-term-status">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1480" y="955" />
+              <point x="1480" y="1032" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f25" edge="1" parent="1" source="d-term-status" style="endArrow=classic;html=1;rounded=1;strokeColor=#B45309;strokeWidth=1.5;fontSize=9.5;labelBackgroundColor=#FFFFFF;" target="n-adm-inspect" value="[No: Under Review / In Progress]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1835" y="1032" />
+              <point x="1835" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f26" edge="1" parent="1" source="d-term-status" style="endArrow=classic;html=1;strokeColor=#1E5C31;strokeWidth=1.8;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" target="n-final-outer" value="[Yes]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="civicfix-act-auth" name="2. Authentication &amp; RBAC Activity Diagram">
+    <mxGraphModel dx="1780" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Title Banner -->
+        <mxCell id="act2-title" value="&lt;b style=&quot;font-size:18px; color:#281719;&quot;&gt;CivicFix — UML Activity Diagram (Part 2: Authentication, Role Verification &amp;amp; Session Guard)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px; color:#59343B;&quot;&gt;Citizen Registration/Login, Admin Portal Login, Bcrypt Verification, Dual JWT Delivery &amp;amp; ProtectedRoute Guard&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1700" height="60" as="geometry" />
+        </mxCell>
+        <!-- 4 Swimlanes -->
+        <mxCell id="al-1" value="&lt;b style=&quot;font-size:13px; color:#281719;&quot;&gt;User (Citizen / Admin)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAF7F0;strokeColor=#59343B;strokeWidth=1.8;verticalAlign=top;align=center;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="95" width="380" height="880" as="geometry" />
+        </mxCell>
+        <mxCell id="al-2" value="&lt;b style=&quot;font-size:13px; color:#1E3A8A;&quot;&gt;React AuthContext &amp;amp; ProtectedRoute&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=1.8;verticalAlign=top;align=center;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="410" y="95" width="430" height="880" as="geometry" />
+        </mxCell>
+        <mxCell id="al-3" value="&lt;b style=&quot;font-size:13px; color:#59343B;&quot;&gt;Express Auth API (/api/auth/*)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDFBF7;strokeColor=#59343B;strokeWidth=1.8;verticalAlign=top;align=center;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="840" y="95" width="490" height="880" as="geometry" />
+        </mxCell>
+        <mxCell id="al-4" value="&lt;b style=&quot;font-size:13px; color:#1E5C31;&quot;&gt;MongoDB Atlas (users)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6FBF7;strokeColor=#1E5C31;strokeWidth=1.8;verticalAlign=top;align=center;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="95" width="400" height="880" as="geometry" />
+        </mxCell>
+        <mxCell id="alh" value="" style="endArrow=none;html=1;strokeColor=#59343B;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="135" as="sourcePoint" />
+            <mxPoint x="1730" y="135" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- Lane 1 -->
+        <mxCell id="a2-start" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#281719;strokeColor=#281719;" vertex="1" parent="1">
+          <mxGeometry x="207" y="155" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a2-choose" value="&lt;b&gt;Select Auth Portal&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;/signup | /login | /admin/login&lt;/span&gt;" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="115" y="210" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a2-creds" value="&lt;b&gt;Submit Credentials&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;(Email, Password, Name)&lt;/span&gt;" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFD20A;strokeColor=#59343B;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="115" y="295" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a2-dash" value="&lt;b&gt;Access Role-Protected Dashboard&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;(/dashboard/* or /admin/*)&lt;/span&gt;" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#EBF5EE;strokeColor=#1E5C31;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="95" y="840" width="250" height="55" as="geometry" />
+        </mxCell>
+        <!-- Lane 2 -->
+        <mxCell id="a2-call" value="&lt;b&gt;Dispatch Auth Request via Axios&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;POST /register | /login | /admin-login&lt;/span&gt;" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="500" y="290" width="250" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a2-store" value="&lt;b&gt;Store JWT in localStorage &amp;amp;&lt;br&gt;Update AuthContext User&lt;/b&gt;" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="500" y="720" width="250" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a2-guard" value="&lt;b&gt;ProtectedRoute Guard Check&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;allowedRoles.includes(user.role)&lt;/span&gt;" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="500" y="840" width="250" height="55" as="geometry" />
+        </mxCell>
+        <!-- Lane 3 -->
+        <mxCell id="a2-rate" value="&lt;b&gt;authLimiter (100 req / 15m) &amp;amp;&lt;br&gt;express-validator Check&lt;/b&gt;" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="960" y="290" width="250" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a2-dec-flow" value="&lt;b&gt;Signup vs&lt;br&gt;Login?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=1.8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="375" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="a2-reg" value="&lt;b&gt;Check Email Unique &amp;amp;&lt;br&gt;Create Citizen (bcrypt hash)&lt;/b&gt;" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E5C31;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="860" y="485" width="205" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a2-log" value="&lt;b&gt;Verify Bcrypt Password &amp;amp;&lt;br&gt;Enforce Portal Role Match&lt;/b&gt;" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="485" width="205" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a2-dec-ok" value="&lt;b&gt;Valid &amp;amp;&lt;br&gt;Role OK?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=1.8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="575" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="a2-fail" value="&lt;b&gt;Return 400 / 401 / 403 Error&lt;/b&gt;" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#FAECEE;strokeColor=#8C2329;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="860" y="675" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="a2-jwt" value="&lt;b&gt;generateToken(id, role) &amp;amp;&lt;br&gt;Set HTTP-Only Cookie + JSON&lt;/b&gt;" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#EBF5EE;strokeColor=#1E5C31;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="715" width="235" height="60" as="geometry" />
+        </mxCell>
+        <!-- Lane 4 -->
+        <mxCell id="a2-db-rw" value="&lt;b&gt;Query / Insert User Document&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;(User.findOne / User.create)&lt;/span&gt;" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#EBF5EE;strokeColor=#1E5C31;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="485" width="240" height="55" as="geometry" />
+        </mxCell>
+        <!-- Final Node -->
+        <mxCell id="a2-fin-out" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#281719;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="204" y="925" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="a2-fin-in" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#281719;strokeColor=#281719;" vertex="1" parent="1">
+          <mxGeometry x="211" y="932" width="18" height="18" as="geometry" />
+        </mxCell>
+        <!-- Edges -->
+        <mxCell id="e2-1" style="endArrow=classic;html=1;strokeColor=#59343B;strokeWidth=1.6;" edge="1" parent="1" source="a2-start" target="a2-choose">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2-2" style="endArrow=classic;html=1;strokeColor=#59343B;strokeWidth=1.6;" edge="1" parent="1" source="a2-choose" target="a2-creds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2-3" style="endArrow=classic;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;" edge="1" parent="1" source="a2-creds" target="a2-call">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2-4" style="endArrow=classic;html=1;strokeColor=#59343B;strokeWidth=1.6;" edge="1" parent="1" source="a2-call" target="a2-rate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2-5" style="endArrow=classic;html=1;strokeColor=#59343B;strokeWidth=1.6;" edge="1" parent="1" source="a2-rate" target="a2-dec-flow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2-6a" value="[Signup]" style="endArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.5;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a2-dec-flow" target="a2-reg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="962" y="412" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2-6b" value="[Login]" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a2-dec-flow" target="a2-log">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1202" y="412" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2-db1" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.6;" edge="1" parent="1" source="a2-reg" target="a2-db-rw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="962" y="460" />
+              <point x="1530" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2-db2" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#1E5C31;strokeWidth=1.6;" edge="1" parent="1" source="a2-log" target="a2-db-rw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2-7a" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;" edge="1" parent="1" source="a2-reg" target="a2-dec-ok">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="962" y="612" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2-7b" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;" edge="1" parent="1" source="a2-log" target="a2-dec-ok">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1202" y="612" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2-8a" value="[No]" style="endArrow=classic;html=1;rounded=1;strokeColor=#8C2329;strokeWidth=1.5;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a2-dec-ok" target="a2-fail">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="950" y="612" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2-8b" value="[Yes]" style="endArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.8;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a2-dec-ok" target="a2-jwt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1187" y="612" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2-9" style="endArrow=classic;html=1;strokeColor=#1D4ED8;strokeWidth=1.8;" edge="1" parent="1" source="a2-jwt" target="a2-store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2-10" style="endArrow=classic;html=1;strokeColor=#1D4ED8;strokeWidth=1.8;" edge="1" parent="1" source="a2-store" target="a2-guard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2-11" style="endArrow=classic;html=1;strokeColor=#1E5C31;strokeWidth=1.8;" edge="1" parent="1" source="a2-guard" target="a2-dash">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2-12" style="endArrow=classic;html=1;strokeColor=#281719;strokeWidth=1.8;" edge="1" parent="1" source="a2-dash" target="a2-fin-out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Legend -->
+        <mxCell id="act2-legend" value="&lt;b style=&quot;color:#281719;&quot;&gt;Auth Activity Notes:&lt;/b&gt; &lt;span style=&quot;color:#59343B;&quot;&gt;Citizen Login rejects non-citizen accounts (HTTP 403), Admin Login rejects non-admin accounts (HTTP 403), and ProtectedRoute enforces role-based route redirection.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=1.5;align=left;spacingLeft=14;spacingRight=14;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="995" width="1700" height="45" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

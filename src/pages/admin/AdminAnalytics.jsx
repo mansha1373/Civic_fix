@@ -23,60 +23,72 @@ import {
   Award
 } from "lucide-react"
 import { useAdmin } from "../../context/AdminContext.jsx"
-import {
-  MONTHLY_ANALYTICS_DATA,
-  RESOLUTION_TIME_BY_CATEGORY
-} from "../../data/mockData.js"
 import { exportToCSV } from "../../utils/exportUtils.js"
 
-const TIME_RANGES = ["Last 30 Days", "Last 90 Days", "This Year (2024)"]
+const TIME_RANGES = ["Last 14 Days", `This Year (${new Date().getFullYear()})`]
 const PIE_COLORS = ["#59343B", "#FFD20A", "#236336", "#C05621", "#8A5962", "#0284C7"]
 
 export default function AdminAnalytics() {
-  const { complaints, departments, stats } = useAdmin()
-  const [selectedRange, setSelectedRange] = useState("This Year (2024)")
+  const { complaints, departments, stats, backendStats } = useAdmin()
+  const [selectedRange, setSelectedRange] = useState(`This Year (${new Date().getFullYear()})`)
 
-  // KPI calculations
-  const totalComplaints = complaints.length
-  const resolvedCount = complaints.filter((c) => c.status === "Resolved").length
+  // Genuine KPI calculations from MongoDB Atlas
+  const totalComplaints = stats.total ?? complaints.length
+  const resolvedCount = stats.resolved ?? complaints.filter((c) => c.status === "Resolved").length
   const resolutionRate = totalComplaints > 0 ? ((resolvedCount / totalComplaints) * 100).toFixed(1) : "0.0"
-  const avgResolutionDays = "2.3"
-  const citizenSatisfaction = "4.8 / 5.0"
+  const avgResolutionDays = stats.avgResolutionDays ?? "0.0"
+  const activeBacklog = stats.unresolved ?? (stats.pending + stats.inProgress)
 
-  // Category counts
-  const categoryCounts = {}
-  complaints.forEach((c) => {
-    categoryCounts[c.category] = (categoryCounts[c.category] || 0) + 1
-  })
+  const timeSeriesData =
+    selectedRange === "Last 14 Days"
+      ? backendStats?.dailyTrend || []
+      : backendStats?.monthlyTrend || []
 
-  const categoryChartData = Object.keys(categoryCounts).map((cat, idx) => ({
-    name: cat,
-    value: categoryCounts[cat],
-    color: PIE_COLORS[idx % PIE_COLORS.length]
-  }))
+  // Category counts from MongoDB aggregation (or live complaints)
+  const categoryChartData =
+    backendStats?.categoryStats?.length > 0
+      ? backendStats.categoryStats.map((c, idx) => ({
+          name: c.name,
+          value: c.value,
+          color: PIE_COLORS[idx % PIE_COLORS.length]
+        }))
+      : Object.entries(
+          complaints.reduce((acc, c) => {
+            acc[c.category] = (acc[c.category] || 0) + 1
+            return acc
+          }, {})
+        ).map(([name, value], idx) => ({
+          name,
+          value,
+          color: PIE_COLORS[idx % PIE_COLORS.length]
+        }))
 
-  // Department-wise performance data
-  const departmentPerformance = departments.map((d) => {
-    const deptComplaints = complaints.filter(
-      (c) =>
-        c.category?.toLowerCase() === d.name.toLowerCase() ||
-        c.department?.toLowerCase() === d.name.toLowerCase()
-    )
-    const assigned = deptComplaints.length || d.assignedComplaints || 1
-    const resolved =
-      deptComplaints.filter((c) => c.status === "Resolved").length || d.resolvedComplaints || 0
-    const pending =
-      deptComplaints.filter((c) => c.status === "Pending").length || d.pendingComplaints || 0
+  // Department-wise performance data from live database
+  const departmentPerformance =
+    backendStats?.departmentStats?.length > 0
+      ? backendStats.departmentStats.map((d) => ({
+          name: d.name.split(" ")[0],
+          fullName: d.name,
+          assigned: d.count,
+          resolved: d.resolved,
+          pending: d.pending,
+          rate: d.count > 0 ? Math.round((d.resolved / d.count) * 100) : 0
+        }))
+      : departments.map((d) => {
+          const assigned = d.assignedComplaints || 0
+          const resolved = d.resolvedComplaints || 0
+          const pending = d.pendingComplaints || 0
+          return {
+            name: d.name.split(" ")[0],
+            fullName: d.name,
+            assigned,
+            resolved,
+            pending,
+            rate: assigned > 0 ? Math.round((resolved / assigned) * 100) : 0
+          }
+        })
 
-    return {
-      name: d.name.split(" ")[0],
-      fullName: d.name,
-      assigned,
-      resolved,
-      pending,
-      rate: Math.round((resolved / assigned) * 100)
-    }
-  })
+  const slaByCategory = backendStats?.slaByCategory || []
 
   const handleExportReport = () => {
     const exportData = departmentPerformance.map((dp) => ({
@@ -164,19 +176,19 @@ export default function AdminAnalytics() {
           </p>
         </div>
 
-        {/* Citizen Satisfaction */}
+        {/* Registered Citizens */}
         <div className="bg-white p-6 rounded-2xl border border-[#EAE3D5] shadow-civic">
           <div className="flex items-center justify-between text-[#695154]">
-            <span className="text-xs font-bold uppercase tracking-wider">Citizen CSAT Score</span>
+            <span className="text-xs font-bold uppercase tracking-wider">Registered Citizens</span>
             <div className="w-10 h-10 rounded-xl bg-[#FFF4D0] text-[#7A5300] flex items-center justify-center">
               <Award className="w-5 h-5 stroke-[2.2]" />
             </div>
           </div>
           <h3 className="text-3xl sm:text-4xl font-extrabold text-[#281719] font-serif mt-3">
-            {citizenSatisfaction}
+            {stats.totalCitizens || 0}
           </h3>
           <p className="text-xs text-[#7A5300] font-bold mt-2">
-            Based on 840+ citizen ratings
+            Verified citizen accounts in MongoDB
           </p>
         </div>
 
@@ -189,7 +201,7 @@ export default function AdminAnalytics() {
             </div>
           </div>
           <h3 className="text-3xl sm:text-4xl font-extrabold text-[#281719] font-serif mt-3">
-            {stats.pending + stats.inProgress}{" "}
+            {activeBacklog}{" "}
             <span className="text-sm font-semibold text-[#695154]">Tickets</span>
           </h3>
           <p className="text-xs text-[#695154] font-medium mt-2">
@@ -204,23 +216,23 @@ export default function AdminAnalytics() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h4 className="text-base font-bold text-[#281719] font-serif">
-                Total Complaints by Month
+                Complaints Over Time
               </h4>
               <p className="text-xs text-[#695154]">
-                Monthly grievances received vs successfully resolved
+                Grievances received vs successfully resolved from real timestamps
               </p>
             </div>
             <span className="text-[11px] font-bold text-[#59343B] bg-[#FFF9EA] border border-[#EAE3D5] px-2.5 py-1 rounded-lg">
-              Jan - Nov 2024
+              {selectedRange}
             </span>
           </div>
 
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={MONTHLY_ANALYTICS_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+              <BarChart data={timeSeriesData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#EAE3D5" />
                 <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#695154" }} axisLine={{ stroke: "#EAE3D5" }} />
-                <YAxis tick={{ fontSize: 11, fill: "#695154" }} axisLine={{ stroke: "#EAE3D5" }} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "#695154" }} axisLine={{ stroke: "#EAE3D5" }} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: "#59343B",
@@ -252,7 +264,7 @@ export default function AdminAnalytics() {
 
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={MONTHLY_ANALYTICS_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+              <LineChart data={timeSeriesData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#EAE3D5" />
                 <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#695154" }} axisLine={{ stroke: "#EAE3D5" }} />
                 <YAxis tick={{ fontSize: 11, fill: "#695154" }} axisLine={{ stroke: "#EAE3D5" }} />
@@ -386,28 +398,34 @@ export default function AdminAnalytics() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          {RESOLUTION_TIME_BY_CATEGORY.map((item, idx) => (
-            <div
-              key={idx}
-              className="p-4 rounded-2xl bg-[#FFF9EA] border border-[#EAE3D5] flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-xs font-bold text-[#281719]">
-                  {item.category}
-                </span>
-                <div className="mt-2 flex items-baseline gap-1">
-                  <span className="text-2xl font-extrabold text-[#59343B] font-serif">
-                    {item.avgDays}
+          {slaByCategory.length === 0 ? (
+            <p className="col-span-full text-xs text-[#695154] py-4 text-center">
+              No resolved complaints recorded yet to compute resolution durations.
+            </p>
+          ) : (
+            slaByCategory.map((item, idx) => (
+              <div
+                key={idx}
+                className="p-4 rounded-2xl bg-[#FFF9EA] border border-[#EAE3D5] flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-xs font-bold text-[#281719]">
+                    {item.category}
                   </span>
-                  <span className="text-xs text-[#695154] font-semibold">days</span>
+                  <div className="mt-2 flex items-baseline gap-1">
+                    <span className="text-2xl font-extrabold text-[#59343B] font-serif">
+                      {item.avgDays}
+                    </span>
+                    <span className="text-xs text-[#695154] font-semibold">days</span>
+                  </div>
+                </div>
+                <div className="mt-2 pt-2 border-t border-[#EAE3D5] text-[11px] flex items-center justify-between">
+                  <span className="text-[#695154]">{item.resolvedCount} resolved</span>
+                  <span className="font-bold text-[#1E5C31]">Verified</span>
                 </div>
               </div>
-              <div className="mt-2 pt-2 border-t border-[#EAE3D5] text-[11px] flex items-center justify-between">
-                <span className="text-[#695154]">Target: {item.targetDays}d</span>
-                <span className="font-bold text-[#1E5C31]">Passed</span>
-              </div>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </div>
     </div>

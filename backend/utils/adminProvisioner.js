@@ -11,7 +11,7 @@ export async function autoProvisionAdmin() {
   try {
     const adminEmail = (process.env.ADMIN_EMAIL || "admin.vandana@civicfix.gov").trim().toLowerCase()
     const adminPassword = process.env.ADMIN_PASSWORD || "admin123"
-    const adminName = process.env.ADMIN_NAME || "Dr. Vandana Rao"
+    const adminName = process.env.ADMIN_NAME || "Vandana Rao"
 
     const existingAdmin = await User.findOne({ email: adminEmail })
 

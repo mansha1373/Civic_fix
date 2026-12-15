@@ -9,87 +9,263 @@ import Notification from "../models/Notification.js"
  */
 export async function getAdminStats(req, res) {
   try {
-    const total = await Complaint.countDocuments()
-    const pending = await Complaint.countDocuments({ status: { $in: ["Submitted", "Pending"] } })
-    const underReview = await Complaint.countDocuments({ status: "Under Review" })
-    const inProgress = await Complaint.countDocuments({ status: "In Progress" })
-    const resolved = await Complaint.countDocuments({ status: "Resolved" })
-    const rejected = await Complaint.countDocuments({ status: "Rejected" })
-    const totalCitizens = await User.countDocuments({ role: "citizen" })
+    const now = new Date()
+    const currentYear = now.getFullYear()
+    const startOfYear = new Date(currentYear, 0, 1)
+    const fourteenDaysAgo = new Date(now)
+    fourteenDaysAgo.setDate(now.getDate() - 13)
+    fourteenDaysAgo.setHours(0, 0, 0, 0)
 
-    const unreadNotifications = await Notification.countDocuments({
-      $or: [{ targetRole: "admin" }, { user: req.user._id }],
-      read: false
-    })
-
-    const resolutionRate = total > 0 ? ((resolved / total) * 100).toFixed(1) : "0.0"
-
-    // Category distribution
-    const categoryStats = await Complaint.aggregate([
-      { $group: { _id: "$category", count: { $sum: 1 } } },
-      { $sort: { count: -1 } }
-    ])
-
-    // Status distribution
-    const statusStats = await Complaint.aggregate([
-      { $group: { _id: "$status", count: { $sum: 1 } } }
-    ])
-
-    // Department distribution
-    const departmentStats = await Complaint.aggregate([
-      { $group: { _id: "$department", count: { $sum: 1 }, resolved: { $sum: { $cond: [{ $eq: ["$status", "Resolved"] }, 1, 0] } } } },
-      { $sort: { count: -1 } }
-    ])
-
-    // Monthly Analytics trend (Recharts format: month, complaints, resolved)
-    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-    const monthlyAggregate = await Complaint.aggregate([
-      {
-        $group: {
-          _id: { $month: "$createdAt" },
-          complaints: { $sum: 1 },
-          resolved: { $sum: { $cond: [{ $eq: ["$status", "Resolved"] }, 1, 0] } }
+    const [facetResult, totalCitizens, unreadNotifications] = await Promise.all([
+      Complaint.aggregate([
+        {
+          $facet: {
+            summary: [
+              {
+                $group: {
+                  _id: null,
+                  total: { $sum: 1 },
+                  submitted: {
+                    $sum: {
+                      $cond: [{ $in: ["$status", ["Submitted", "Pending"]] }, 1, 0]
+                    }
+                  },
+                  underReview: {
+                    $sum: { $cond: [{ $eq: ["$status", "Under Review"] }, 1, 0] }
+                  },
+                  inProgress: {
+                    $sum: { $cond: [{ $eq: ["$status", "In Progress"] }, 1, 0] }
+                  },
+                  resolved: {
+                    $sum: { $cond: [{ $eq: ["$status", "Resolved"] }, 1, 0] }
+                  },
+                  rejected: {
+                    $sum: { $cond: [{ $eq: ["$status", "Rejected"] }, 1, 0] }
+                  }
+                }
+              }
+            ],
+            categoryStats: [
+              {
+                $group: {
+                  _id: { $ifNull: ["$category", "Other"] },
+                  count: { $sum: 1 },
+                  resolved: {
+                    $sum: { $cond: [{ $eq: ["$status", "Resolved"] }, 1, 0] }
+                  }
+                }
+              },
+              { $sort: { count: -1, _id: 1 } }
+            ],
+            departmentStats: [
+              {
+                $group: {
+                  _id: { $ifNull: ["$department", "Municipal Corporation"] },
+                  count: { $sum: 1 },
+                  resolved: {
+                    $sum: { $cond: [{ $eq: ["$status", "Resolved"] }, 1, 0] }
+                  }
+                }
+              },
+              { $sort: { count: -1, _id: 1 } }
+            ],
+            monthlyCurrentYear: [
+              { $match: { createdAt: { $gte: startOfYear } } },
+              {
+                $group: {
+                  _id: { $month: "$createdAt" },
+                  complaints: { $sum: 1 },
+                  resolved: {
+                    $sum: { $cond: [{ $eq: ["$status", "Resolved"] }, 1, 0] }
+                  }
+                }
+              },
+              { $sort: { _id: 1 } }
+            ],
+            dailyRecent: [
+              { $match: { createdAt: { $gte: fourteenDaysAgo } } },
+              {
+                $group: {
+                  _id: {
+                    $dateToString: { format: "%Y-%m-%d", date: "$createdAt" }
+                  },
+                  complaints: { $sum: 1 },
+                  resolved: {
+                    $sum: { $cond: [{ $eq: ["$status", "Resolved"] }, 1, 0] }
+                  }
+                }
+              },
+              { $sort: { _id: 1 } }
+            ],
+            resolutionTimes: [
+              {
+                $match: {
+                  status: "Resolved",
+                  createdAt: { $type: "date" },
+                  updatedAt: { $type: "date" }
+                }
+              },
+              {
+                $project: {
+                  category: { $ifNull: ["$category", "Other"] },
+                  daysToResolve: {
+                    $max: [
+                      0,
+                      {
+                        $divide: [
+                          { $subtract: ["$updatedAt", "$createdAt"] },
+                          1000 * 60 * 60 * 24
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                $group: {
+                  _id: "$category",
+                  avgDays: { $avg: "$daysToResolve" },
+                  resolvedCount: { $sum: 1 }
+                }
+              },
+              { $sort: { resolvedCount: -1 } }
+            ]
+          }
         }
-      },
-      { $sort: { "_id": 1 } }
+      ]),
+      User.countDocuments({ role: "citizen" }),
+      Notification.countDocuments({
+        $or: [{ targetRole: "admin" }, { user: req.user._id }],
+        read: false
+      })
     ])
 
+    const facets = facetResult[0] || {}
+    const summary = (facets.summary && facets.summary[0]) || {
+      total: 0,
+      submitted: 0,
+      underReview: 0,
+      inProgress: 0,
+      resolved: 0,
+      rejected: 0
+    }
+
+    const total = summary.total || 0
+    const submitted = summary.submitted || 0
+    const underReview = summary.underReview || 0
+    const inProgress = summary.inProgress || 0
+    const resolved = summary.resolved || 0
+    const rejected = summary.rejected || 0
+    const unresolved = submitted + underReview + inProgress
+
+    const resolutionRateNum = total > 0 ? (resolved / total) * 100 : 0
+    const resolutionRate = `${resolutionRateNum.toFixed(1)}%`
+
+    // Compute genuine weighted average resolution time (in days) across resolved complaints
+    const resolutionTimes = facets.resolutionTimes || []
+    let totalResolvedWithTime = 0
+    let weightedDaysSum = 0
+    resolutionTimes.forEach((item) => {
+      totalResolvedWithTime += item.resolvedCount
+      weightedDaysSum += item.avgDays * item.resolvedCount
+    })
+    const avgResolutionDays =
+      totalResolvedWithTime > 0
+        ? (weightedDaysSum / totalResolvedWithTime).toFixed(1)
+        : null
+
+    // Status distribution for Donut/Pie charts (preserving canonical CivicFix statuses)
+    const statusDistribution = [
+      { name: "Submitted", value: submitted, color: "#59343B" },
+      { name: "Under Review", value: underReview, color: "#B45309" },
+      { name: "In Progress", value: inProgress, color: "#FFD20A" },
+      { name: "Resolved", value: resolved, color: "#236336" },
+      { name: "Rejected", value: rejected, color: "#93272C" }
+    ]
+
+    // Monthly Analytics trend for current year (12 months)
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    const monthlyAggregate = facets.monthlyCurrentYear || []
     const monthlyTrend = monthNames.map((name, idx) => {
       const match = monthlyAggregate.find((m) => m._id === idx + 1)
+      const count = match ? match.complaints : 0
+      const resCount = match ? match.resolved : 0
       return {
         month: name,
-        complaints: match ? match.complaints : 0,
-        resolved: match ? match.resolved : 0
+        year: currentYear,
+        filed: count,
+        complaints: count,
+        resolved: resCount,
+        pending: Math.max(0, count - resCount)
       }
     })
 
+    // Daily Analytics trend for last 14 days
+    const dailyAggregate = facets.dailyRecent || []
+    const dailyTrend = []
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(now)
+      d.setDate(now.getDate() - i)
+      const isoDate = d.toISOString().split("T")[0]
+      const label = d.toLocaleDateString("en-GB", { day: "2-digit", month: "short" })
+      const match = dailyAggregate.find((item) => item._id === isoDate)
+      const count = match ? match.complaints : 0
+      const resCount = match ? match.resolved : 0
+      dailyTrend.push({
+        date: isoDate,
+        month: label,
+        label,
+        filed: count,
+        complaints: count,
+        resolved: resCount,
+        pending: Math.max(0, count - resCount)
+      })
+    }
+
+    const categoryStats = (facets.categoryStats || []).map((c) => ({
+      name: c._id || "Other",
+      value: c.count,
+      count: c.count,
+      resolved: c.resolved,
+      unresolved: Math.max(0, c.count - c.resolved)
+    }))
+
+    const departmentStats = (facets.departmentStats || []).map((d) => ({
+      name: d._id || "Municipal Wing",
+      count: d.count,
+      resolved: d.resolved,
+      pending: Math.max(0, d.count - d.resolved)
+    }))
+
+    const slaByCategory = resolutionTimes.map((item) => ({
+      category: item._id || "Other",
+      avgDays: Number(item.avgDays.toFixed(1)),
+      resolvedCount: item.resolvedCount
+    }))
+
     res.status(200).json({
       success: true,
+      generatedAt: now.toISOString(),
       stats: {
         total,
-        pending: pending + underReview, // Combined pending queue
-        submitted: pending,
+        pending: submitted + underReview,
+        submitted,
         underReview,
         inProgress,
         resolved,
         rejected,
+        unresolved,
         totalCitizens,
         unreadNotifications,
-        resolutionRate: `${resolutionRate}%`,
-        avgResolutionDays: "2.3",
-        citizenSatisfaction: "4.8 / 5.0"
+        resolutionRate,
+        avgResolutionDays
       },
-      categoryStats: categoryStats.map((c) => ({
-        name: c._id || "Other",
-        value: c.count
-      })),
-      departmentStats: departmentStats.map((d) => ({
-        name: d._id || "Municipal Wing",
-        count: d.count,
-        resolved: d.resolved,
-        pending: d.count - d.resolved
-      })),
-      monthlyTrend
+      statusDistribution,
+      categoryStats,
+      departmentStats,
+      monthlyTrend,
+      dailyTrend,
+      slaByCategory
     })
   } catch (error) {
     console.error("[Admin Stats Error]:", error)

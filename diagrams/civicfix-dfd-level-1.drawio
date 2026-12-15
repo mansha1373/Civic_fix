@@ -1,0 +1,354 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T17:39:00.000Z" agent="CivicFix-Architect" version="24.7.17" type="device">
+  <diagram id="civicfix-dfd1-01" name="DFD Level 1 - CivicFix">
+    <mxGraphModel dx="2180" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2150" pageHeight="1380" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title-banner" value="&lt;b style=&quot;font-size:19px; color:#281719;&quot;&gt;CivicFix — Data Flow Diagram: Level 1 (System Decomposition)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px; color:#59343B;&quot;&gt;6 Core Processes (1.0–6.0), 3 MongoDB Atlas Data Stores (D1–D3), and 6 Balanced External Entities&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="2070" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== EXTERNAL ENTITIES (LEFT: HUMAN ACTORS) ==================== -->
+        <mxCell id="ee-visitor" value="&lt;b style=&quot;font-size:13.5px;&quot;&gt;Public Visitor&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px; color:#59343B;&quot;&gt;(Unauthenticated User)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E4;strokeColor=#59343B;strokeWidth=2;fontColor=#281719;" vertex="1" parent="1">
+          <mxGeometry x="50" y="165" width="215" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ee-citizen" value="&lt;b style=&quot;font-size:13.5px;&quot;&gt;Citizen&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px; color:#1E5C31;&quot;&gt;(role: &quot;citizen&quot;)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF5EE;strokeColor=#1E5C31;strokeWidth=2;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="50" y="510" width="215" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ee-admin" value="&lt;b style=&quot;font-size:13.5px;&quot;&gt;Municipal Administrator&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px; color:#59343B;&quot;&gt;(role: &quot;admin&quot;)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBF3F4;strokeColor=#59343B;strokeWidth=2;fontColor=#281719;" vertex="1" parent="1">
+          <mxGeometry x="50" y="960" width="215" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== PROCESSES COLUMN A (x=470) ==================== -->
+        <mxCell id="p1" value="&lt;b style=&quot;color:#59343B; font-size:13px;&quot;&gt;1.0&lt;/b&gt;&lt;hr style=&quot;border-top:1px solid #59343B; margin:4px auto; width:70%;&quot;&gt;&lt;b&gt;Authentication, RBAC &amp;amp;&lt;br&gt;Account Management&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#59343B;&quot;&gt;authController, protect/requireAdmin,&lt;br&gt;Profile &amp;amp; Settings, JWT / bcryptjs&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFDF7;strokeColor=#59343B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="480" y="140" width="265" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2" value="&lt;b style=&quot;color:#1E5C31; font-size:13px;&quot;&gt;2.0&lt;/b&gt;&lt;hr style=&quot;border-top:1px solid #1E5C31; margin:4px auto; width:70%;&quot;&gt;&lt;b&gt;Complaint Submission,&lt;br&gt;Media &amp;amp; Auto-Routing&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#1E5C31;&quot;&gt;createComplaint, Multer, Cloudinary,&lt;br&gt;Dept Mapping, CF-YYYY-XXXX, aiSimulator&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3FAF5;strokeColor=#1E5C31;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="480" y="385" width="265" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p3" value="&lt;b style=&quot;color:#1E5C31; font-size:13px;&quot;&gt;3.0&lt;/b&gt;&lt;hr style=&quot;border-top:1px solid #1E5C31; margin:4px auto; width:70%;&quot;&gt;&lt;b&gt;Complaint Discovery,&lt;br&gt;Tracking, Map &amp;amp; Upvoting&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#1E5C31;&quot;&gt;getComplaints, getMyComplaints,&lt;br&gt;getComplaintById, upvoteComplaint&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3FAF5;strokeColor=#1E5C31;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="480" y="610" width="265" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p4" value="&lt;b style=&quot;color:#59343B; font-size:13px;&quot;&gt;4.0&lt;/b&gt;&lt;hr style=&quot;border-top:1px solid #59343B; margin:4px auto; width:70%;&quot;&gt;&lt;b&gt;Municipal Redressal &amp;amp;&lt;br&gt;Citizen Administration&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#59343B;&quot;&gt;updateComplaintStatus, Officer Assign,&lt;br&gt;Official Remarks, getAdminCitizens, CSV&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FBF3F4;strokeColor=#59343B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="480" y="935" width="265" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== PROCESSES COLUMN B (x=960) ==================== -->
+        <mxCell id="p5" value="&lt;b style=&quot;color:#B45309; font-size:13px;&quot;&gt;5.0&lt;/b&gt;&lt;hr style=&quot;border-top:1px solid #B45309; margin:4px auto; width:70%;&quot;&gt;&lt;b&gt;Notification &amp;amp;&lt;br&gt;Alert Management&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#78350F;&quot;&gt;notificationController, Admin Alerts,&lt;br&gt;Dispatch, Read &amp;amp; Delete Operations&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#B45309;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="960" y="750" width="265" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p6" value="&lt;b style=&quot;color:#1D4ED8; font-size:13px;&quot;&gt;6.0&lt;/b&gt;&lt;hr style=&quot;border-top:1px solid #1D4ED8; margin:4px auto; width:70%;&quot;&gt;&lt;b&gt;Analytics &amp;amp; Community&lt;br&gt;Impact Aggregation&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#1E3A8A;&quot;&gt;getComplaintStats, getAdminStats,&lt;br&gt;MongoDB $group Trends, CSV Export&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="960" y="980" width="265" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== DATA STORES (x=1400) ==================== -->
+        <mxCell id="d1" value="&lt;b style=&quot;font-size:12.5px;&quot;&gt;D1 | users&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;MongoDB Atlas (User.js)&lt;br&gt;Citizens, Admins, Bcrypt, Settings&lt;/span&gt;" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=1;right=0;top=1;bottom=1;fillColor=#FDF6E4;strokeColor=#59343B;strokeWidth=2.2;fontColor=#281719;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="165" width="260" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d2" value="&lt;b style=&quot;font-size:12.5px;&quot;&gt;D2 | complaints&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;MongoDB Atlas (Complaint.js)&lt;br&gt;Tickets, Timeline, Remarks, Geo, Upvotes&lt;/span&gt;" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=1;right=0;top=1;bottom=1;fillColor=#EBF5EE;strokeColor=#1E5C31;strokeWidth=2.2;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="510" width="260" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d3" value="&lt;b style=&quot;font-size:12.5px;&quot;&gt;D3 | notifications&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;MongoDB Atlas (Notification.js)&lt;br&gt;Citizen &amp;amp; Admin Alerts, Read State&lt;/span&gt;" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=1;right=0;top=1;bottom=1;fillColor=#FFF9EA;strokeColor=#B45309;strokeWidth=2.2;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="772" width="260" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== EXTERNAL ENTITIES (RIGHT: CLOUD SERVICES) ==================== -->
+        <mxCell id="ee-google" value="&lt;b style=&quot;font-size:12.5px;&quot;&gt;Google Identity Services&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#374151;&quot;&gt;(Client-Side OAuth JWT Widget)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#4B5563;strokeWidth=1.8;dashed=1;fontColor=#374151;" vertex="1" parent="1">
+          <mxGeometry x="1845" y="165" width="240" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ee-cloudinary" value="&lt;b style=&quot;font-size:12.5px;&quot;&gt;Cloudinary Media Cloud&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#1E3A8A;&quot;&gt;(civicfix/complaints CDN)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="1845" y="340" width="240" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ee-osm" value="&lt;b style=&quot;font-size:12.5px;&quot;&gt;OpenStreetMap Tiles&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#7C2D12;&quot;&gt;(Leaflet Tile API)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C05621;strokeWidth=2;fontColor=#7C2D12;" vertex="1" parent="1">
+          <mxGeometry x="1845" y="635" width="240" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== DATA FLOWS: ACTORS <-> PROCESSES ==================== -->
+        <!-- Visitor <-> 1.0 & 3.0 -->
+        <mxCell id="f-vis-p1" value="Signup / Login Credentials" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.6;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ee-visitor" target="p1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="370" y="185" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p1-vis" value="JWT Session / Error Response" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A5962;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p1" target="ee-visitor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="370" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-vis-p3" value="Public Map Query" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#8A5962;strokeWidth=1.4;dashed=1;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ee-visitor" target="p3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="330" y="245" />
+              <point x="330" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Citizen <-> 1.0, 2.0, 3.0, 5.0, 6.0 -->
+        <mxCell id="f-cit-p1" value="Login, Profile, Settings, Logout" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.6;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ee-citizen" target="p1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="295" y="520" />
+              <point x="295" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-cit-p2" value="Complaint Form + Photos + GPS" style="endArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.8;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ee-citizen" target="p2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="365" y="535" />
+              <point x="365" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p2-cit" value="Ticket CF-YYYY-XXXX &amp; AI Hint" style="endArrow=classic;html=1;rounded=1;strokeColor=#15803D;strokeWidth=1.7;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2" target="ee-citizen">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="405" y="480" />
+              <point x="405" y="555" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-cit-p3" value="Report Queries / Timeline / Upvote" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.7;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ee-citizen" target="p3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="370" y="580" />
+              <point x="370" y="695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-cit-p5" value="Citizen Alerts / Read / Dismiss" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#B45309;strokeWidth=1.6;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ee-citizen" target="p5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="245" y="795" />
+              <point x="960" y="795" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-cit-p6" value="Personal &amp; Community Impact Stats" style="endArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p6" target="ee-citizen">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="850" y="1020" />
+              <point x="850" y="845" />
+              <point x="200" y="845" />
+              <point x="200" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin <-> 1.0, 4.0, 5.0, 6.0 -->
+        <mxCell id="f-adm-p1" value="Admin Login, Profile &amp; Logout" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ee-admin" target="p1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="15" y="1005" />
+              <point x="15" y="115" />
+              <point x="612" y="115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-adm-p4" value="Status, Officer, Remarks, Tickets" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.8;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ee-admin" target="p4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="370" y="985" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p4-adm" value="All Complaints, Citizens, CSV" style="endArrow=classic;html=1;rounded=1;strokeColor=#8C2329;strokeWidth=1.7;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p4" target="ee-admin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="370" y="1030" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-adm-p5" value="Admin Alerts / Dismiss" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#B45309;strokeWidth=1.6;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ee-admin" target="p5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="245" y="905" />
+              <point x="1020" y="905" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-adm-p6" value="Admin KPIs, Monthly Trends &amp; CSV" style="endArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.7;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p6" target="ee-admin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1092" y="1155" />
+              <point x="157" y="1155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== PROCESS <-> PROCESS INTERNAL ==================== -->
+        <mxCell id="f-p2-p5" value="Submission Alert Event" style="endArrow=classic;html=1;rounded=1;strokeColor=#B45309;strokeWidth=1.6;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2" target="p5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="880" y="455" />
+              <point x="880" y="775" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p4-p5" value="Status Change Alert Event" style="endArrow=classic;html=1;rounded=1;strokeColor=#B45309;strokeWidth=1.6;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p4" target="p5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="880" y="975" />
+              <point x="880" y="855" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== PROCESSES <-> DATA STORES ==================== -->
+        <mxCell id="f-p1-d1" value="Read / Write User &amp; Auth" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.8;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p1" target="d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f-p2-d2" value="Insert Complaint Document" style="endArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.8;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2" target="d2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1310" y="455" />
+              <point x="1310" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p3-d2" value="Query Complaints &amp; Toggle Upvote" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.7;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p3" target="d2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1310" y="655" />
+              <point x="1310" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p3-d1" value="Populate Citizen Info" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.4;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="d1" target="p3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1280" y="235" />
+              <point x="1280" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p4-d2" value="Query / Update Status &amp; Remarks" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.8;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p4" target="d2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="700" y="925" />
+              <point x="1350" y="925" />
+              <point x="1350" y="585" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p4-d1" value="Read Citizen Directory" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="d1" target="p4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1740" y="220" />
+              <point x="1740" y="1185" />
+              <point x="612" y="1185" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p5-d3" value="Insert / Read / Update / Delete Alerts" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#B45309;strokeWidth=1.8;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p5" target="d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f-p6-d2" value="Aggregate Complaint Stats" style="endArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.7;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="d2" target="p6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1375" y="600" />
+              <point x="1375" y="1025" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p6-d1" value="Citizen Count" style="endArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.4;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="d1" target="p6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1715" y="235" />
+              <point x="1715" y="1065" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p6-d3" value="Unread Admin Alerts" style="endArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.4;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="d3" target="p6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1540" y="1010" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== PROCESSES <-> EXTERNAL CLOUD SERVICES ==================== -->
+        <mxCell id="f-p1-ggl" value="Client OAuth JWT" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#4B5563;strokeWidth=1.5;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p1" target="ee-google">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="670" y="115" />
+              <point x="1965" y="115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p2-cld" value="Image Buffer Stream / secure_url" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2" target="ee-cloudinary">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="700" y="370" />
+              <point x="1845" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p2-osm" value="Location Picker Tiles" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#C05621;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2" target="ee-osm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="745" y="420" />
+              <point x="1790" y="420" />
+              <point x="1790" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-p3-osm" value="Community Map Tiles" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#C05621;strokeWidth=1.6;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p3" target="ee-osm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="745" y="695" />
+              <point x="1845" y="695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== LEGEND ==================== -->
+        <mxCell id="legend-box" value="&lt;b style=&quot;font-size:12px; color:#281719;&quot;&gt;DFD Level 1 Conventions &amp;amp; Implementation Notes:&lt;/b&gt; &lt;span style=&quot;font-size:11px; color:#59343B;&quot;&gt;Circle = Process (1.0–6.0) &amp;nbsp;|&amp;nbsp; Open-Right Rectangle = MongoDB Atlas Data Store (D1–D3) &amp;nbsp;|&amp;nbsp; Closed Rectangle = External Entity (Balanced with DFD Level 0). In &lt;i&gt;complaintController.js&lt;/i&gt;, Processes 2.0 &amp;amp; 4.0 invoke &lt;i&gt;Notification.create()&lt;/i&gt; directly (routed conceptually via Process 5.0 → D3).&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=1.5;align=left;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1245" width="2070" height="65" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

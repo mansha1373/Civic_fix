@@ -56,14 +56,22 @@ const complaintSchema = new mongoose.Schema(
       required: [true, "Please provide an issue title"],
       trim: true,
       minlength: [5, "Title must be at least 5 characters long"],
-      maxlength: [150, "Title cannot exceed 150 characters"]
+      maxlength: [150, "Title cannot exceed 150 characters"],
+      validate: {
+        validator: (val) => /[A-Za-z]/.test(String(val || "")),
+        message: "Please enter a meaningful complaint title containing at least one alphabet."
+      }
     },
     description: {
       type: String,
       required: [true, "Please provide a detailed issue description"],
       trim: true,
       minlength: [15, "Description must be at least 15 characters long"],
-      maxlength: [2000, "Description cannot exceed 2000 characters"]
+      maxlength: [2000, "Description cannot exceed 2000 characters"],
+      validate: {
+        validator: (val) => /[A-Za-z]/.test(String(val || "")),
+        message: "Please enter a meaningful description containing at least one alphabet."
+      }
     },
     category: {
       type: String,

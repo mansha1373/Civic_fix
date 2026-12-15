@@ -23,11 +23,13 @@ export function AdminProvider({ children }) {
   const [notifications, setNotifications] = useState([])
   const [backendStats, setBackendStats] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [loadingStats, setLoadingStats] = useState(true)
+  const [statsError, setStatsError] = useState("")
 
   // System Settings State
   const [settings, setSettings] = useState({
     adminProfile: {
-      name: "Dr. Vandana Rao",
+      name: "Vandana Rao",
       email: "admin.vandana@civicfix.gov",
       phone: "+91 172 274000",
       title: "Senior Municipal Administrator",
@@ -90,12 +92,19 @@ export function AdminProvider({ children }) {
 
   const fetchStats = useCallback(async () => {
     try {
+      setLoadingStats(true)
+      setStatsError("")
       const res = await api.get("/admin/stats")
       if (res.data?.success) {
         setBackendStats(res.data)
+      } else {
+        throw new Error(res.data?.message || "Invalid analytics response")
       }
     } catch (err) {
       console.error("[AdminContext] Failed to fetch admin stats:", err.message)
+      setStatsError(err.message || "Failed to fetch admin analytics from MongoDB.")
+    } finally {
+      setLoadingStats(false)
     }
   }, [])
 
@@ -136,12 +145,22 @@ export function AdminProvider({ children }) {
     }
   }, [authUser, settings.adminProfile])
 
-  // Real-time Calculated Statistics
+  // Authoritative Statistics from MongoDB Aggregation API (fallback to live complaints state while loading)
   const stats = useMemo(() => {
+    if (backendStats?.stats) {
+      return {
+        ...backendStats.stats,
+        unreadNotifications: notifications.length > 0
+          ? notifications.filter((n) => !n.read).length
+          : backendStats.stats.unreadNotifications || 0
+      }
+    }
+
     const total = complaints.length
-    const pending = complaints.filter(
+    const submitted = complaints.filter(
       (c) => c.status === "Pending" || c.status === "Submitted"
     ).length
+    const underReview = complaints.filter((c) => c.status === "Under Review").length
     const inProgress = complaints.filter((c) => c.status === "In Progress").length
     const resolved = complaints.filter((c) => c.status === "Resolved").length
     const rejected = complaints.filter((c) => c.status === "Rejected").length
@@ -149,23 +168,41 @@ export function AdminProvider({ children }) {
 
     return {
       total,
-      pending,
+      submitted,
+      underReview,
+      pending: submitted + underReview,
       inProgress,
       resolved,
       rejected,
+      unresolved: submitted + underReview + inProgress,
       unreadNotifications,
       totalCitizens: citizens.length,
-      resolutionRate: total > 0 ? `${((resolved / total) * 100).toFixed(1)}%` : "0.0%"
+      resolutionRate: total > 0 ? `${((resolved / total) * 100).toFixed(1)}%` : "0.0%",
+      avgResolutionDays: null
     }
-  }, [complaints, notifications, citizens])
+  }, [backendStats, complaints, notifications, citizens])
 
-  // Dynamic Department Metrics aggregated from real complaints in MongoDB
+  // Dynamic Department Metrics aggregated from real MongoDB backend stats / complaints
   const departments = useMemo(() => {
+    const liveDeptStats = backendStats?.departmentStats || []
     return INITIAL_DEPARTMENTS.map((dept) => {
+      const firstToken = dept.name.toLowerCase().split(" ")[0]
+      const matchingBackend = liveDeptStats.find((d) =>
+        d.name?.toLowerCase().includes(firstToken)
+      )
+      if (matchingBackend) {
+        return {
+          ...dept,
+          assignedComplaints: matchingBackend.count,
+          resolvedComplaints: matchingBackend.resolved,
+          pendingComplaints: matchingBackend.pending
+        }
+      }
+
       const deptComplaints = complaints.filter(
         (c) =>
-          c.department?.toLowerCase().includes(dept.name.toLowerCase().split(" ")[0]) ||
-          c.category?.toLowerCase().includes(dept.name.toLowerCase().split(" ")[0])
+          c.department?.toLowerCase().includes(firstToken) ||
+          c.category?.toLowerCase().includes(firstToken)
       )
       const assigned = deptComplaints.length
       const resolved = deptComplaints.filter((c) => c.status === "Resolved").length
@@ -178,7 +215,7 @@ export function AdminProvider({ children }) {
         pendingComplaints: pending
       }
     })
-  }, [complaints])
+  }, [backendStats, complaints])
 
   // --- Complaint Status Actions (Connected to MongoDB Atlas) ---
   const updateComplaintStatus = async (complaintId, newStatus, remarks = "", assignedOfficer = "") => {
@@ -366,6 +403,8 @@ export function AdminProvider({ children }) {
     stats,
     backendStats,
     loading,
+    loadingStats,
+    statsError,
     toasts,
     refreshAll,
     fetchComplaints,

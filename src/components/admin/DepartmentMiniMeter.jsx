@@ -12,30 +12,36 @@ export default function DepartmentMiniMeter({ departments = [] }) {
       </div>
 
       <div className="space-y-3 text-xs">
-        {departments.slice(0, 5).map((d) => {
-          const assigned = d.assignedComplaints || 1
-          const resolved = d.resolvedComplaints || 0
-          const rate = Math.round((resolved / assigned) * 100)
+        {departments.filter((d) => (d.assignedComplaints || 0) > 0).length === 0 ? (
+          <p className="text-[11px] text-[#695154] py-4 text-center">
+            No departmental complaints logged yet.
+          </p>
+        ) : (
+          departments.slice(0, 5).map((d) => {
+            const assigned = d.assignedComplaints || 0
+            const resolved = d.resolvedComplaints || 0
+            const rate = assigned > 0 ? Math.round((resolved / assigned) * 100) : 0
 
-          return (
-            <div key={d.id} className="space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-[#281719] truncate max-w-[170px]">
-                  {d.name}
-                </span>
-                <span className="text-[11px] font-bold text-[#59343B] font-mono">
-                  {rate}% ({resolved}/{assigned})
-                </span>
+            return (
+              <div key={d.id || d.name} className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-[#281719] truncate max-w-[170px]">
+                    {d.name}
+                  </span>
+                  <span className="text-[11px] font-bold text-[#59343B] font-mono">
+                    {rate}% ({resolved}/{assigned})
+                  </span>
+                </div>
+                <div className="w-full h-1.5 rounded-full bg-[#FFF9EA] border border-[#EAE3D5] overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#59343B] transition-all duration-500"
+                    style={{ width: `${Math.min(rate, 100)}%` }}
+                  />
+                </div>
               </div>
-              <div className="w-full h-1.5 rounded-full bg-[#FFF9EA] border border-[#EAE3D5] overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-[#59343B] transition-all duration-500"
-                  style={{ width: `${Math.min(rate, 100)}%` }}
-                />
-              </div>
-            </div>
-          )
-        })}
+            )
+          })
+        )}
       </div>
     </div>
   )

@@ -62,6 +62,8 @@ export default function ReportIssue() {
   // Form Validation
   const validateForm = () => {
     const errs = {}
+    const trimmedTitle = title.trim()
+    const trimmedDescription = description.trim()
 
     if (photos.length === 0) {
       errs.photos = "Please upload at least one photograph of the issue."
@@ -75,12 +77,17 @@ export default function ReportIssue() {
       errs.location = "Please enter or select a valid street address / landmark."
     }
 
-    if (!title || title.trim().length < 5) {
+    if (!trimmedTitle || !/[A-Za-z]/.test(trimmedTitle)) {
+      errs.title = "Please enter a meaningful complaint title containing at least one alphabet."
+    } else if (trimmedTitle.length < 5) {
       errs.title = "Please provide an issue title (minimum 5 characters)."
     }
 
-    if (!description || description.trim().length < 15) {
-      errs.description = "Please provide a detailed description (minimum 15 characters) to assist municipal field crews."
+    if (!trimmedDescription || !/[A-Za-z]/.test(trimmedDescription)) {
+      errs.description = "Please enter a meaningful description containing at least one alphabet."
+    } else if (trimmedDescription.length < 15) {
+      errs.description =
+        "Please provide a detailed description (minimum 15 characters) to assist municipal field crews."
     }
 
     setErrors(errs)

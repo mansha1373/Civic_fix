@@ -1,0 +1,160 @@
+<mxfile host="app.diagrams.net" agent="CivicFix-Architect">
+  <diagram id="civicfix-dfd0-01" name="DFD Level 0 (Context Diagram) - CivicFix">
+    <mxGraphModel dx="1719" dy="1127" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-banner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=2;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size:18px; color:#281719;&quot;&gt;CivicFix — Data Flow Diagram: Level 0 (Context Diagram)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px; color:#59343B;&quot;&gt;System Boundary, External Entities, and Top-Level Input/Output Data Flows (Derived from Actual Source Code)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="1560" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="proc-0" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFDF7;strokeColor=#59343B;strokeWidth=3;align=center;verticalAlign=middle;" value="&lt;div&gt;&lt;b style=&quot;font-size: 15px; color: rgb(40, 23, 25);&quot;&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;b style=&quot;font-size: 15px; color: rgb(40, 23, 25);&quot;&gt;CivicFix Civic Issue&lt;br&gt;Reporting &amp;amp; Grievance&lt;br&gt;Management System&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11px; color: rgb(89, 52, 59);&quot;&gt;(React 18 SPA + Express API&lt;br&gt;+ MongoDB Atlas Persistence)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="280" width="280" x="670" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-visitor" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E4;strokeColor=#59343B;strokeWidth=2;fontColor=#281719;" value="&lt;b style=&quot;font-size:13px;&quot;&gt;Public Visitor&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#59343B;&quot;&gt;(Unauthenticated User)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="210" x="45" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-citizen" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF5EE;strokeColor=#1E5C31;strokeWidth=2;fontColor=#14532D;" value="&lt;b style=&quot;font-size:13px;&quot;&gt;Citizen&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#1E5C31;&quot;&gt;(Authenticated Resident — role: &quot;citizen&quot;)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="85" width="210" x="45" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-admin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBF3F4;strokeColor=#59343B;strokeWidth=2;fontColor=#281719;" value="&lt;b style=&quot;font-size:13px;&quot;&gt;Municipal Administrator&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#59343B;&quot;&gt;(Authorized Official — role: &quot;admin&quot;)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="85" width="210" x="45" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-cloudinary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#1E3A8A;" value="&lt;b style=&quot;font-size:13px;&quot;&gt;Cloudinary Media Cloud&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#1E3A8A;&quot;&gt;(Image Upload &amp;amp; CDN Storage)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="210" x="1365" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-osm" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C05621;strokeWidth=2;fontColor=#7C2D12;" value="&lt;b style=&quot;font-size:13px;&quot;&gt;OpenStreetMap Tile Service&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#7C2D12;&quot;&gt;(Geospatial Map Tile Server)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="210" x="1365" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-google" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#4B5563;strokeWidth=1.8;dashed=1;fontColor=#374151;" value="&lt;b style=&quot;font-size:13px;&quot;&gt;Google Identity Services&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#374151;&quot;&gt;(Client-Side OAuth JWT Widget)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="210" x="1365" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="df-vis-in" edge="1" parent="1" source="ee-visitor" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.8;fontSize=10;fontColor=#281719;labelBackgroundColor=#FFFFFF;" target="proc-0" value="&lt;b&gt;Signup Data &amp;amp; Login Credentials&lt;/b&gt;&lt;br&gt;(Name, Email, Password, Public API Queries)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="760" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="df-vis-out" edge="1" parent="1" source="proc-0" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A5962;strokeWidth=1.6;fontSize=10;fontColor=#59343B;labelBackgroundColor=#FFFFFF;" target="ee-visitor" value="&lt;b&gt;Landing Portal, Auth Token &amp;amp; Public Map Data&lt;/b&gt;&lt;br&gt;(UI Pages, JWT Session, Public Complaint List)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="700" y="220" />
+              <point x="480" y="220" />
+              <point x="480" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="df-cit-in" edge="1" parent="1" source="ee-citizen" style="endArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=2;fontSize=10;fontColor=#14532D;labelBackgroundColor=#FFFFFF;" target="proc-0" value="&lt;b&gt;Citizen Requests &amp;amp; Complaint Data&lt;/b&gt;&lt;br&gt;(Login, Complaint Details, Geo Coordinates, Evidence Photos,&lt;br&gt;Profile/Settings Updates, Notification Actions, Upvote Request)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="460" y="438" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="df-cit-out" edge="1" parent="1" source="proc-0" style="endArrow=classic;html=1;rounded=1;strokeColor=#15803D;strokeWidth=1.8;fontSize=10;fontColor=#14532D;labelBackgroundColor=#FFFFFF;" target="ee-citizen" value="&lt;b&gt;Citizen Portal Responses &amp;amp; Alerts&lt;/b&gt;&lt;br&gt;(Ticket ID CF-YYYY-XXXX, AI Category Hint, My Reports &amp;amp; Timeline,&lt;br&gt;Official Remarks, Community Impact Stats, Notifications)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="460" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="df-adm-in" edge="1" parent="1" source="ee-admin" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=2;fontSize=10;fontColor=#281719;labelBackgroundColor=#FFFFFF;" target="proc-0" value="&lt;b&gt;Administrative Commands &amp;amp; Decisions&lt;/b&gt;&lt;br&gt;(Admin Credentials, Status Updates, Assigned Officer, Official Remarks,&lt;br&gt;Admin Ticket Creation, Citizen Registration, Notification &amp;amp; Profile Updates)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="460" y="725" />
+              <point x="705" y="725" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="df-adm-out" edge="1" parent="1" source="proc-0" style="endArrow=classic;html=1;rounded=1;strokeColor=#8C2329;strokeWidth=1.8;fontSize=10;fontColor=#59343B;labelBackgroundColor=#FFFFFF;" target="ee-admin" value="&lt;b&gt;Municipal Dashboards, Analytics &amp;amp; Exports&lt;/b&gt;&lt;br&gt;(Admin JWT Session, All Complaints Queue, Aggregated KPIs &amp;amp; Monthly Trends,&lt;br&gt;Citizen Directory &amp;amp; Metrics, Admin Alerts, CSV Export Files)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="765" y="790" />
+              <point x="255" y="790" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="df-cld-out" edge="1" parent="1" source="proc-0" style="endArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" target="ee-cloudinary" value="&lt;b&gt;Evidence Image Buffer Stream&lt;/b&gt;&lt;br&gt;(JPEG/PNG/WEBP/HEIC, up to 5 files / 10MB)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="860" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="df-cld-in" edge="1" parent="1" source="ee-cloudinary" style="endArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" target="proc-0" value="&lt;b&gt;Hosted Asset Metadata&lt;/b&gt;&lt;br&gt;(secure_url, public_id, width, height)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1140" y="220" />
+              <point x="920" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="df-osm-out" edge="1" parent="1" source="proc-0" style="endArrow=classic;html=1;rounded=1;strokeColor=#C05621;strokeWidth=1.8;fontSize=10;fontColor=#7C2D12;labelBackgroundColor=#FFFFFF;" target="ee-osm" value="&lt;b&gt;Geospatial Map Tile Requests&lt;/b&gt;&lt;br&gt;(Latitude / Longitude, Zoom Level)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1160" y="438" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="df-osm-in" edge="1" parent="1" source="ee-osm" style="endArrow=classic;html=1;rounded=1;strokeColor=#C05621;strokeWidth=1.6;fontSize=10;fontColor=#7C2D12;labelBackgroundColor=#FFFFFF;" target="proc-0" value="&lt;b&gt;Raster Map Tiles (HTTPS)&lt;/b&gt;&lt;br&gt;(Leaflet Street &amp;amp; Ward Tiles)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1160" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="df-ggl-out" edge="1" parent="1" source="proc-0" style="endArrow=classic;html=1;rounded=1;strokeColor=#4B5563;strokeWidth=1.5;dashed=1;fontSize=10;fontColor=#374151;labelBackgroundColor=#FFFFFF;" target="ee-google" value="&lt;b&gt;Client OAuth Sign-In Prompt&lt;/b&gt;&lt;br&gt;(Google Identity Button)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="915" y="725" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="df-ggl-in" edge="1" parent="1" source="ee-google" style="endArrow=classic;html=1;rounded=1;strokeColor=#4B5563;strokeWidth=1.5;dashed=1;fontSize=10;fontColor=#374151;labelBackgroundColor=#FFFFFF;" target="proc-0" value="&lt;b&gt;Google ID JWT Credential&lt;/b&gt;&lt;br&gt;(Client-Side Profile Decode Only)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1365" y="785" />
+              <point x="855" y="785" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XpsYHs4HqY-Q4-IQvnwd-3" edge="1" parent="1" source="ee-citizen" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="proc-0" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="260" y="480" as="sourcePoint" />
+            <mxPoint x="840" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XpsYHs4HqY-Q4-IQvnwd-4" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="950" y="466.5" as="sourcePoint" />
+            <mxPoint x="1365" y="463.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XpsYHs4HqY-Q4-IQvnwd-5" edge="1" parent="1" source="ee-admin" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" target="proc-0" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="790" y="550" as="sourcePoint" />
+            <mxPoint x="840" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XpsYHs4HqY-Q4-IQvnwd-6" edge="1" parent="1" source="proc-0" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.75;entryDx=0;entryDy=0;exitX=1;exitY=1;exitDx=0;exitDy=0;" target="ee-google" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="931.48601750331" y="536.5783554791685" as="sourcePoint" />
+            <mxPoint x="1360" y="782" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XpsYHs4HqY-Q4-IQvnwd-7" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="256" y="209" as="sourcePoint" />
+            <mxPoint x="707.0050506338835" y="365.00505063388346" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XpsYHs4HqY-Q4-IQvnwd-8" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="930" y="388" as="sourcePoint" />
+            <mxPoint x="1365" y="204" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

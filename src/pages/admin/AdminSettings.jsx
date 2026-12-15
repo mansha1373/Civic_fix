@@ -19,15 +19,15 @@ const AVATAR_OPTIONS = [
 ]
 
 export default function AdminSettings() {
-  const { settings, updateSettings, updateProfile, resetAllData, addToast } = useAdmin()
+  const { settings, currentUser, updateSettings, updateProfile, resetAllData, addToast } = useAdmin()
 
   const [activeTab, setActiveTab] = useState("profile")
 
   // Profile Form State
   const [profileForm, setProfileForm] = useState({
-    name: settings.adminProfile?.name || "Dr. Vandana Rao",
-    email: settings.adminProfile?.email || "admin.vandana@civicfix.gov",
-    phone: settings.adminProfile?.phone || "+91 172 274000",
+    name: currentUser?.name || settings.adminProfile?.name || "Vandana Rao",
+    email: currentUser?.email || settings.adminProfile?.email || "admin.vandana@civicfix.gov",
+    phone: currentUser?.phone || settings.adminProfile?.phone || "+91 172 274000",
     title: settings.adminProfile?.title || "Senior Municipal Administrator",
     department: settings.adminProfile?.department || "Municipal Corporation Administration",
     avatar: settings.adminProfile?.avatar || AVATAR_OPTIONS[0],

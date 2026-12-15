@@ -12,7 +12,7 @@ export default function NewComplaintModal({ isOpen, onClose }) {
     priority: "High",
     sector: "Sector 17",
     address: "Near Plaza Fountain, Sector 17-C, Chandigarh",
-    citizenName: "Dr. Vandana Rao (Admin Logged)",
+    citizenName: "Vandana Rao (Admin Logged)",
     citizenPhone: "+91 172 274000"
   })
 
@@ -22,14 +22,25 @@ export default function NewComplaintModal({ isOpen, onClose }) {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (!formData.title.trim() || formData.title.trim().length < 5) {
+    const trimmedTitle = formData.title.trim()
+    const trimmedDescription = (formData.description || "Reported through central administrative dispatch.").trim()
+
+    if (!trimmedTitle || !/[A-Za-z]/.test(trimmedTitle)) {
+      setError("Please enter a meaningful complaint title containing at least one alphabet.")
+      return
+    }
+    if (trimmedTitle.length < 5) {
       setError("Please provide a title of at least 5 characters.")
+      return
+    }
+    if (!/[A-Za-z]/.test(trimmedDescription) || trimmedDescription.length < 15) {
+      setError("Please enter a meaningful description (minimum 15 characters with at least one alphabet).")
       return
     }
 
     addComplaint({
-      title: formData.title.trim(),
-      description: formData.description.trim() || "Reported through central administrative dispatch.",
+      title: trimmedTitle,
+      description: trimmedDescription,
       category: formData.category,
       priority: formData.priority,
       status: "In Progress",
@@ -81,7 +92,10 @@ export default function NewComplaintModal({ isOpen, onClose }) {
             <input
               type="text"
               value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+              onChange={(e) => {
+                setFormData({ ...formData, title: e.target.value })
+                if (error) setError("")
+              }}
               placeholder="e.g. Broken water conduit leaking on main road"
               className="w-full px-3 py-2 rounded-xl border border-[#EAE3D5] bg-[#FFF9EA] text-[#281719] font-medium focus:outline-none focus:ring-2 focus:ring-[#59343B]"
             />
@@ -156,7 +170,10 @@ export default function NewComplaintModal({ isOpen, onClose }) {
             <textarea
               rows={3}
               value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              onChange={(e) => {
+                setFormData({ ...formData, description: e.target.value })
+                if (error) setError("")
+              }}
               placeholder="Detailed description of issue for duty junior engineer..."
               className="w-full px-3 py-2 rounded-xl border border-[#EAE3D5] bg-[#FFF9EA] text-[#281719] focus:outline-none focus:ring-2 focus:ring-[#59343B]"
             />

@@ -1,0 +1,278 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T17:20:00.000Z" agent="CivicFix-Architect" version="24.7.17" type="device">
+  <diagram id="civicfix-hld-01" name="High-Level Design (HLD) - CivicFix">
+    <mxGraphModel dx="1740" dy="1140" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1120" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title-banner" value="&lt;b style=&quot;font-size:18px; color:#281719;&quot;&gt;CivicFix — High-Level Design (HLD) Diagram&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px; color:#59343B;&quot;&gt;3-Tier Decoupled Architecture: React 18 SPA • Node.js / Express REST API • MongoDB Atlas &amp;amp; Cloud Integrations&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1660" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TIER 1: CLIENT ACTORS ==================== -->
+        <mxCell id="tier-actors" value="&lt;b style=&quot;font-size:13px; color:#281719;&quot;&gt;Client Actors&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF7F0;strokeColor=#C9B89A;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="100" width="180" height="900" as="geometry" />
+        </mxCell>
+
+        <mxCell id="act-visitor" value="&lt;b&gt;Public Visitor&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Web Browser&lt;/span&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=2;fontColor=#281719;" vertex="1" parent="1">
+          <mxGeometry x="97" y="160" width="46" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="act-citizen" value="&lt;b&gt;Citizen&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;role: &quot;citizen&quot;&lt;/span&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFD20A;strokeColor=#59343B;strokeWidth=2;fontColor=#281719;" vertex="1" parent="1">
+          <mxGeometry x="97" y="420" width="46" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="act-admin" value="&lt;b&gt;Municipal Admin&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;role: &quot;admin&quot;&lt;/span&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#59343B;strokeColor=#281719;strokeWidth=2;fontColor=#281719;" vertex="1" parent="1">
+          <mxGeometry x="97" y="720" width="46" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TIER 2: PRESENTATION TIER (FRONTEND SPA) ==================== -->
+        <mxCell id="tier-fe" value="&lt;b style=&quot;font-size:14px; color:#59343B;&quot;&gt;Presentation Tier — React 18 + Vite SPA (Port 5173)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF7;strokeColor=#59343B;strokeWidth=2.5;verticalAlign=top;align=center;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="250" y="100" width="430" height="900" as="geometry" />
+        </mxCell>
+
+        <!-- Routing & Guard -->
+        <mxCell id="fe-router" value="&lt;b&gt;Routing &amp;amp; Role Guard Layer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px; color:#59343B;&quot;&gt;App.jsx (React Router v6) • ProtectedRoute • ErrorBoundary&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF6E4;strokeColor=#59343B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="275" y="145" width="380" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Portal Modules -->
+        <mxCell id="fe-public" value="&lt;b&gt;Public Portal Module&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Home (Steps Carousel) • Login • Signup • AdminLogin&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8A5962;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="275" y="230" width="380" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe-citizen" value="&lt;b&gt;Citizen Workspace Module (/dashboard/*)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Dashboard • ReportIssue • MyReports • ReportDetails&lt;br&gt;CommunityMap • CommunityImpact • Notifications • Profile &amp;amp; Settings&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3FAF5;strokeColor=#1E5C31;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="275" y="320" width="380" height="105" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe-admin" value="&lt;b&gt;Admin Control Center Module (/admin/*)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;AdminDashboard • AdminComplaints • AdminDepartments&lt;br&gt;AdminCitizens • AdminAnalytics • AdminNotifications • AdminSettings&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF3F4;strokeColor=#59343B;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="275" y="450" width="380" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- State / Context Management -->
+        <mxCell id="fe-state" value="&lt;b&gt;Context &amp;amp; State Management Layer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;• AuthContext (JWT Session &amp;amp; Role State)&lt;br&gt;• DashboardLayout State (Reports, Alerts, Profile)&lt;br&gt;• AdminContext (Queue, Stats, Citizens, Toasts)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#B45309;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="275" y="580" width="380" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Client Utilities & Viz -->
+        <mxCell id="fe-utils" value="&lt;b&gt;Client Visualizations &amp;amp; Helpers&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;• Leaflet Map Client (LocationPicker / CommunityMap)&lt;br&gt;• Recharts Analytics • exportUtils (CSV Export)&lt;br&gt;• aiSimulator.js &lt;i&gt;(Client-Side Filename Simulation)&lt;/i&gt;&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C05621;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="275" y="700" width="380" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- API Client Layer -->
+        <mxCell id="fe-api" value="&lt;b&gt;Frontend API Gateway &amp;amp; Service Layer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;civicfixService.js + api.js (Axios Instance)&lt;br&gt;withCredentials: true (Cookies) + Bearer JWT Interceptor&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="275" y="825" width="380" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TIER 3: APPLICATION & API TIER (BACKEND) ==================== -->
+        <mxCell id="tier-be" value="&lt;b style=&quot;font-size:14px; color:#1E3A8A;&quot;&gt;Application &amp;amp; API Tier — Node.js + Express.js Server (Port 5001)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2.5;verticalAlign=top;align=center;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="760" y="100" width="490" height="900" as="geometry" />
+        </mxCell>
+
+        <!-- Security & Ingestion Pipeline -->
+        <mxCell id="be-pipeline" value="&lt;b&gt;HTTP Security, Parsing &amp;amp; Upload Pipeline&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Helmet Headers → CORS (Credentials) → JSON / Cookie Parsers (10MB)&lt;br&gt;authLimiter (100 req / 15m on /api/auth) • Multer MemoryStorage (5 files, 10MB)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="785" y="145" width="440" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Auth & RBAC Middleware -->
+        <mxCell id="be-auth-mw" value="&lt;b&gt;Authentication &amp;amp; RBAC Middleware (authMiddleware.js)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;protect (Cookie / Bearer JWT Verify) • optionalAuth • authorize(&quot;admin&quot; / &quot;citizen&quot;)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF6E4;strokeColor=#B45309;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="785" y="245" width="440" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Domain Controllers / Services -->
+        <mxCell id="be-auth-svc" value="&lt;b&gt;Auth &amp;amp; Account Module&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;/api/auth/* → authController.js&lt;br&gt;Register, Citizen/Admin Login, Profile, Settings, JWT &amp;amp; bcryptjs&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="785" y="340" width="440" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be-complaint-svc" value="&lt;b&gt;Complaint &amp;amp; Workflow Engine&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;/api/complaints/* → complaintController.js&lt;br&gt;Ticket ID (CF-YYYY-XXXX), Dept Mapping, 4-Stage Timeline, Remarks, Upvote&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E5C31;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="785" y="445" width="440" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be-notif-svc" value="&lt;b&gt;Notification Dispatch Module&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;/api/notifications/* → notificationController.js&lt;br&gt;Auto Citizen &amp;amp; Admin Alerts on Submit / Status Change, Read &amp;amp; Delete&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E5C31;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="785" y="560" width="440" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be-admin-svc" value="&lt;b&gt;Admin Analytics &amp;amp; Directory Module&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;/api/admin/* → adminController.js (requireAdmin)&lt;br&gt;MongoDB $group Stats, Monthly Trends, Citizen Metrics, Admin Alerts&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#59343B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="785" y="665" width="440" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- Cross-Cutting Backend Services -->
+        <mxCell id="be-media-svc" value="&lt;b&gt;Cloudinary Stream Uploader&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;cloudinaryUpload.js + cloudinary.js&lt;br&gt;Readable Stream → CDN Optimization&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="785" y="775" width="210" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be-err-prov" value="&lt;b&gt;Error &amp;amp; Startup Services&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;errorMiddleware.js (11000/JWT)&lt;br&gt;adminProvisioner.js (Seed Admin)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAECEE;strokeColor=#8C2329;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="775" width="210" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- ODM Layer -->
+        <mxCell id="be-odm" value="&lt;b&gt;Data Access Layer — Mongoose 8.5 ODM (db.js)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Models: User • Complaint • Notification (Schemas, Hooks, Validation, Indexes)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF5EE;strokeColor=#1E5C31;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="785" y="885" width="440" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TIER 4: DATA & EXTERNAL SERVICES ==================== -->
+        <mxCell id="tier-data" value="&lt;b style=&quot;font-size:14px; color:#1E5C31;&quot;&gt;Data &amp;amp; External Cloud Services&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F6FBF7;strokeColor=#1E5C31;strokeWidth=2.5;verticalAlign=top;align=center;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="100" width="360" height="900" as="geometry" />
+        </mxCell>
+
+        <!-- MongoDB Atlas Database -->
+        <mxCell id="db-atlas" value="&lt;b style=&quot;font-size:13px;&quot;&gt;MongoDB Atlas Cloud&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;CivicFixCluster (Database: &lt;i&gt;test&lt;/i&gt;)&lt;br&gt;Sole Persistent Source of Truth&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=16;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=2;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1365" y="160" width="290" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db-cols" value="&lt;b&gt;MongoDB Collections&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;• &lt;b&gt;users&lt;/b&gt; (Citizens, Admins, Settings, Bcrypt Hash)&lt;br&gt;• &lt;b&gt;complaints&lt;/b&gt; (Tickets, Timeline, Remarks, Geo)&lt;br&gt;• &lt;b&gt;notifications&lt;/b&gt; (Citizen &amp;amp; Admin Alerts)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E5C31;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1365" y="305" width="290" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Cloudinary -->
+        <mxCell id="ext-cloudinary" value="&lt;b&gt;Cloudinary Media Cloud&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;v2 Upload Stream &amp;amp; CDN Delivery&lt;br&gt;Folder: civicfix/complaints&lt;br&gt;Auto Quality &amp;amp; Format Optimization&lt;/span&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="1355" y="445" width="310" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- OpenStreetMap -->
+        <mxCell id="ext-osm" value="&lt;b&gt;OpenStreetMap Tile Server&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;tile.openstreetmap.org&lt;br&gt;Interactive Map Tiles for Leaflet&lt;br&gt;(LocationPicker &amp;amp; CommunityMap)&lt;/span&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C05621;strokeWidth=2;fontColor=#7C2D12;" vertex="1" parent="1">
+          <mxGeometry x="1355" y="630" width="310" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- Google Identity -->
+        <mxCell id="ext-google" value="&lt;b&gt;Google Identity Services&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;OAuth Client Widget&lt;br&gt;&lt;i&gt;(Client-Side JWT Decode Only —&lt;br&gt;No Backend Token Exchange)&lt;/i&gt;&lt;/span&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=1.5;dashed=1;fontColor=#374151;" vertex="1" parent="1">
+          <mxGeometry x="1355" y="810" width="310" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CONNECTORS ==================== -->
+        <!-- Actors to Frontend -->
+        <mxCell id="c-vis-pub" value="HTTPS" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.5;fontSize=10;fontStyle=1;" edge="1" parent="1" source="act-visitor" target="fe-public">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="225" y="202" />
+              <point x="225" y="262" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="c-cit-ws" value="HTTPS" style="endArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.8;fontSize=10;fontStyle=1;" edge="1" parent="1" source="act-citizen" target="fe-citizen">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="225" y="462" />
+              <point x="225" y="372" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="c-adm-ws" value="HTTPS" style="endArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.8;fontSize=10;fontStyle=1;" edge="1" parent="1" source="act-admin" target="fe-admin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="230" y="762" />
+              <point x="230" y="502" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Internal Frontend Flow -->
+        <mxCell id="c-fe-state" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#59343B;strokeWidth=1.4;" edge="1" parent="1" source="fe-admin" target="fe-state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c-fe-api" value="Service Calls" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=10;" edge="1" parent="1" source="fe-utils" target="fe-api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend API Gateway -> Backend HTTP Pipeline -->
+        <mxCell id="c-fe-be" value="&lt;b&gt;REST JSON + multipart/form-data&lt;/b&gt;&lt;br&gt;(HTTP/HTTPS • Cookie + Bearer JWT)" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=2.4;fontSize=10;fontColor=#1E3A8A;" edge="1" parent="1" source="fe-api" target="be-pipeline">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="720" y="865" />
+              <point x="720" y="182" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Internal Backend Flow -->
+        <mxCell id="c-be-pipe-mw" style="endArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.6;" edge="1" parent="1" source="be-pipeline" target="be-auth-mw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c-be-mw-svc" style="endArrow=classic;html=1;rounded=1;strokeColor=#B45309;strokeWidth=1.6;" edge="1" parent="1" source="be-auth-mw" target="be-auth-svc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c-be-comp-notif" value="Auto Emit" style="endArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.4;dashed=1;fontSize=9;" edge="1" parent="1" source="be-complaint-svc" target="be-notif-svc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c-be-comp-media" value="Buffer Stream" style="endArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.4;fontSize=9;" edge="1" parent="1" source="be-complaint-svc" target="be-media-svc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="772" y="490" />
+              <point x="772" y="817" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="c-be-admin-odm" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#1E5C31;strokeWidth=1.6;" edge="1" parent="1" source="be-admin-svc" target="be-odm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1238" y="707" />
+              <point x="1238" y="922" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Backend ODM -> MongoDB Atlas -->
+        <mxCell id="c-be-atlas" value="&lt;b&gt;TLS / MongoDB Wire Protocol&lt;/b&gt;&lt;br&gt;(Mongoose ODM Pooling)" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#15803D;strokeWidth=2.4;fontSize=10;fontColor=#14532D;" edge="1" parent="1" source="be-odm" target="db-atlas">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="1290" y="922" />
+              <point x="1290" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="c-atlas-cols" style="endArrow=none;html=1;strokeColor=#15803D;strokeWidth=1.6;" edge="1" parent="1" source="db-atlas" target="db-cols">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Backend Media -> Cloudinary -->
+        <mxCell id="c-be-cloud" value="&lt;b&gt;HTTPS Upload Stream&lt;/b&gt;&lt;br&gt;(Returns secure_url)" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;fontSize=10;fontColor=#1E3A8A;" edge="1" parent="1" source="be-media-svc" target="ext-cloudinary">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="995" y="870" />
+              <point x="1270" y="870" />
+              <point x="1270" y="517" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Frontend Map -> OpenStreetMap -->
+        <mxCell id="c-fe-osm" value="&lt;b&gt;HTTPS Tile Fetch&lt;/b&gt;&lt;br&gt;(Leaflet Client)" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#C05621;strokeWidth=1.8;fontSize=10;fontColor=#7C2D12;" edge="1" parent="1" source="fe-utils" target="ext-osm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="695" y="747" />
+              <point x="695" y="1025" />
+              <point x="1310" y="1025" />
+              <point x="1310" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Frontend Auth -> Google Identity -->
+        <mxCell id="c-fe-google" value="&lt;b&gt;OAuth Client JWT&lt;/b&gt;&lt;br&gt;(Frontend Only)" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#6B7280;strokeWidth=1.5;dashed=1;fontSize=10;fontColor=#374151;" edge="1" parent="1" source="fe-public" target="ext-google">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <point x="705" y="262" />
+              <point x="705" y="1055" />
+              <point x="1510" y="1055" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== ARCHITECTURAL NOTES FOOTER ==================== -->
+        <mxCell id="notes-footer" value="&lt;b style=&quot;color:#281719;&quot;&gt;Architectural Summary &amp;amp; Implementation Fidelity Notes:&lt;/b&gt; &lt;span style=&quot;color:#59343B;&quot;&gt;(1) Dual-transport JWT (HTTP-only cookie + Bearer localStorage fallback) secures all protected Citizen &amp;amp; Admin APIs. (2) Evidence photos stream directly through Multer memory buffers to Cloudinary without local disk persistence. (3) Client-side AI categorization (&lt;i&gt;aiSimulator.js&lt;/i&gt;) and Google OAuth credential parsing are frontend-only behaviors.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9EA;strokeColor=#59343B;strokeWidth=1.5;align=left;spacingLeft=14;spacingRight=14;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1070" width="1660" height="40" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

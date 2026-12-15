@@ -3,12 +3,15 @@ import { useOutletContext } from "react-router-dom"
 import {
   FileText,
   Clock,
+  Eye,
   Activity,
   CheckCircle2,
   XCircle,
   Plus,
   Download,
-  Sparkles
+  RefreshCw,
+  Sparkles,
+  AlertCircle
 } from "lucide-react"
 import { useAdmin } from "../../context/AdminContext.jsx"
 import AdminStatCard from "../../components/admin/AdminStatCard.jsx"
@@ -17,13 +20,28 @@ import RecentComplaintsTable from "../../components/admin/RecentComplaintsTable.
 import UrgentAlerts from "../../components/admin/UrgentAlerts.jsx"
 import DepartmentMiniMeter from "../../components/admin/DepartmentMiniMeter.jsx"
 import ComplaintDetailModal from "../../components/admin/ComplaintDetailModal.jsx"
-import { MONTHLY_ANALYTICS_DATA } from "../../data/mockData.js"
 import { exportToCSV } from "../../utils/exportUtils.js"
 
 export default function AdminDashboard() {
-  const { complaints, departments, stats, currentUser } = useAdmin()
+  const {
+    complaints,
+    departments,
+    stats,
+    backendStats,
+    loadingStats,
+    statsError,
+    refreshAll,
+    currentUser
+  } = useAdmin()
   const { openNewComplaint } = useOutletContext()
   const [selectedComplaint, setSelectedComplaint] = useState(null)
+  const [refreshing, setRefreshing] = useState(false)
+
+  const handleRefresh = async () => {
+    setRefreshing(true)
+    await refreshAll()
+    setRefreshing(false)
+  }
 
   const handleExportSummary = () => {
     const summaryData = complaints.map((c) => ({
@@ -60,11 +78,20 @@ export default function AdminDashboard() {
             Welcome back, {currentUser?.name?.split(" ")[0] || "Administrator"}!
           </h1>
           <p className="text-xs sm:text-sm text-[#EAE3D5] max-w-xl leading-relaxed">
-            Live grievance tracking and departmental response overview for Chandigarh Municipal Corporation.
+            Live grievance tracking and departmental response overview connected to MongoDB Atlas.
           </p>
         </div>
 
         <div className="relative z-10 flex flex-wrap items-center gap-3">
+          <button
+            onClick={handleRefresh}
+            disabled={refreshing || loadingStats}
+            className="flex items-center gap-1.5 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-[#FFF9EA] text-xs font-bold border border-white/20 transition active:scale-95 disabled:opacity-60"
+            title="Refresh live analytics from MongoDB Atlas"
+          >
+            <RefreshCw className={`w-4 h-4 ${refreshing || loadingStats ? "animate-spin" : ""}`} />
+            <span>{refreshing ? "Refreshing..." : "Refresh Analytics"}</span>
+          </button>
           <button
             onClick={handleExportSummary}
             className="flex items-center gap-1.5 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-[#FFF9EA] text-xs font-bold border border-white/20 transition active:scale-95"
@@ -83,52 +110,79 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* 2. Key Statistics Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      {/* Analytics API Error Alert */}
+      {statsError && (
+        <div
+          role="alert"
+          className="p-4 rounded-2xl bg-[#FAECEE] border border-[#EFC3C6] text-[#8C2329] text-xs flex items-center justify-between gap-3 font-semibold"
+        >
+          <div className="flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>Unable to load live analytics: {statsError}</span>
+          </div>
+          <button
+            type="button"
+            onClick={handleRefresh}
+            className="px-3 py-1.5 rounded-lg bg-[#8C2329] text-white font-bold hover:opacity-90 transition"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {/* 2. Key Statistics Cards (100% Live MongoDB Counts) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         <AdminStatCard
           title="Total Complaints"
           count={stats.total}
-          change="+12.5%"
-          isPositive={true}
+          subtitle={`${stats.totalCitizens || 0} registered citizens`}
           icon={FileText}
           variant="burgundy"
         />
         <AdminStatCard
-          title="Pending Complaints"
-          count={stats.pending}
-          change="-4.2%"
-          isPositive={true}
+          title="Submitted"
+          count={stats.submitted ?? stats.pending}
+          subtitle="Newly filed tickets"
           icon={Clock}
           variant="yellow"
         />
         <AdminStatCard
+          title="Under Review"
+          count={stats.underReview || 0}
+          subtitle="Field officer triage"
+          icon={Eye}
+          variant="amber"
+        />
+        <AdminStatCard
           title="In Progress"
           count={stats.inProgress}
-          change="+8.1%"
-          isPositive={true}
+          subtitle="Active field execution"
           icon={Activity}
           variant="amber"
         />
         <AdminStatCard
-          title="Resolved Complaints"
+          title="Resolved"
           count={stats.resolved}
-          change="+18.4%"
-          isPositive={true}
+          subtitle={`${stats.resolutionRate || "0.0%"} resolution rate`}
           icon={CheckCircle2}
           variant="emerald"
         />
         <AdminStatCard
-          title="Rejected Complaints"
+          title="Rejected"
           count={stats.rejected}
-          change="-2.1%"
-          isPositive={false}
+          subtitle="Closed / invalid reports"
           icon={XCircle}
           variant="rose"
         />
       </div>
 
-      {/* 3. Recharts Visualizations Grid */}
-      <OverviewCharts complaints={complaints} monthlyTrend={MONTHLY_ANALYTICS_DATA} />
+      {/* 3. Live Recharts Visualizations Grid */}
+      <OverviewCharts
+        backendStats={backendStats}
+        loading={loadingStats}
+        error={statsError}
+        onRetry={handleRefresh}
+      />
 
       {/* 4. Bottom Grid: Recent Activity, Urgent Alerts & Department Progress */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
