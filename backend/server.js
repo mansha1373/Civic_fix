@@ -11,6 +11,7 @@ import authRoutes from "./routes/authRoutes.js"
 import complaintRoutes from "./routes/complaintRoutes.js"
 import notificationRoutes from "./routes/notificationRoutes.js"
 import adminRoutes from "./routes/adminRoutes.js"
+import publicRoutes from "./routes/publicRoutes.js"
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js"
 
 const app = express()
@@ -81,6 +82,9 @@ app.use("/api/notifications", notificationRoutes)
 
 // Mount Admin routes (strictly protected for admin role)
 app.use("/api/admin", adminRoutes)
+
+// Mount Public anonymous complaint tracking routes (no authentication required)
+app.use("/api/public", publicRoutes)
 
 // Error handling middleware
 app.use(notFound)

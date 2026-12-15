@@ -10,6 +10,10 @@ import {
   upvoteComplaint,
   uploadComplaintImage
 } from "../controllers/complaintController.js"
+import {
+  generateOrGetShareLink,
+  revokeShareLink
+} from "../controllers/publicShareController.js"
 import { protect, optionalAuth } from "../middleware/authMiddleware.js"
 import { uploadPhotos, uploadSingleImage } from "../middleware/uploadMiddleware.js"
 
@@ -54,5 +58,7 @@ router.get("/stats", protect, getComplaintStats)
 router.get("/:id", optionalAuth, getComplaintById)
 router.patch("/:id/status", protect, updateComplaintStatus)
 router.post("/:id/upvote", protect, upvoteComplaint)
+router.post("/:id/share", protect, generateOrGetShareLink)
+router.delete("/:id/share", protect, revokeShareLink)
 
 export default router

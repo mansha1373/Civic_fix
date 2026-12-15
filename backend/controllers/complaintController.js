@@ -417,6 +417,11 @@ export async function updateComplaintStatus(req, res) {
     month: "short",
     year: "numeric"
   })
+  const formattedTime = now.toLocaleTimeString("en-US", {
+    hour: "2-digit",
+    minute: "2-digit"
+  })
+  const formattedDateTime = `${formattedDate}, ${formattedTime}`
 
   // Update matching timeline stage to done or append new timeline entry
   let matchedStage = false
@@ -426,7 +431,7 @@ export async function updateComplaintStatus(req, res) {
       return {
         ...stage,
         done: true,
-        date: formattedDate,
+        date: formattedDateTime,
         adminRemarks: remarks || stage.adminRemarks
       }
     }
@@ -438,11 +443,25 @@ export async function updateComplaintStatus(req, res) {
       stage: targetStatus,
       status: targetStatus,
       step: `Moved to ${targetStatus}`,
-      date: formattedDate,
+      date: formattedDateTime,
       done: true,
       desc: `Status updated by administrator ${req.user?.name || "Vandana Rao"}.`,
       adminRemarks: remarks || `Status marked as ${targetStatus}`
     })
+  }
+
+  // Record resolution metadata when marked Resolved
+  if (targetStatus === "Resolved") {
+    complaint.resolution = complaint.resolution || {}
+    if (!complaint.resolution.date) {
+      complaint.resolution.date = formattedDateTime
+    }
+    if (remarks && !complaint.resolution.description) {
+      complaint.resolution.description = remarks
+    }
+    if (!complaint.resolution.verifiedBy) {
+      complaint.resolution.verifiedBy = req.user?.name || "Municipal Authority"
+    }
   }
 
   // Append official remark if remarks are provided

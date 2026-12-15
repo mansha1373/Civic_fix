@@ -3,6 +3,7 @@ import { useParams, Link, useOutletContext, useNavigate } from "react-router-dom
 import L from "leaflet"
 import { Icon } from "../components/dashboard/Icons.jsx"
 import StatusBadge from "../components/dashboard/StatusBadge.jsx"
+import ShareComplaintModal from "../components/dashboard/ShareComplaintModal.jsx"
 import { getReportById } from "../services/civicfixService.js"
 
 // Custom SVG Pin Icon for Leaflet
@@ -35,6 +36,7 @@ export default function ReportDetails() {
   const [loading, setLoading] = useState(!report)
   const [error, setError] = useState("")
   const [selectedImg, setSelectedImg] = useState(null)
+  const [shareOpen, setShareOpen] = useState(false)
   const mapContainerRef = useRef(null)
   const mapInstance = useRef(null)
 
@@ -336,10 +338,10 @@ export default function ReportDetails() {
           <button
             type="button"
             className="cf-button"
-            onClick={() => alert(`Complaint reference #${report.id} link copied to clipboard!`)}
+            onClick={() => setShareOpen(true)}
           >
             <Icon name="share" size={16} />
-            <span>Share Ticket</span>
+            <span>Share</span>
           </button>
         </div>
       </div>
@@ -602,6 +604,12 @@ export default function ReportDetails() {
           </div>
         </div>
       </div>
+
+      <ShareComplaintModal
+        isOpen={shareOpen}
+        onClose={() => setShareOpen(false)}
+        complaint={report}
+      />
     </div>
   )
 }

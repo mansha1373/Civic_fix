@@ -9,7 +9,16 @@
  * - Statistics & Community Impact (real database aggregation)
  */
 
-import api from "./api.js"
+import axios from "axios"
+import api, { API_BASE_URL } from "./api.js"
+
+const publicApi = axios.create({
+  baseURL: API_BASE_URL,
+  withCredentials: false,
+  headers: {
+    "Content-Type": "application/json"
+  }
+})
 
 // ==========================================
 // 1. COMPLAINT SERVICE METHODS
@@ -293,5 +302,54 @@ export async function updateUserSettings(settingsUpdates) {
   } catch (err) {
     console.error("[CivicFix Service] Failed to save settings to MongoDB:", err.message)
     return { success: false, error: err.message }
+  }
+}
+
+// ==========================================
+// 5. PUBLIC COMPLAINT SHARING & TRACKING
+// ==========================================
+
+/**
+ * Generate or retrieve the active public sharing link for an owned complaint
+ */
+export async function generateComplaintShareLink(complaintId, { regenerate = false } = {}) {
+  const res = await api.post(`/complaints/${encodeURIComponent(complaintId)}/share`, {
+    regenerate
+  })
+  if (res.data?.success && res.data.token) {
+    return res.data
+  }
+  throw new Error(res.data?.message || "Unable to generate public sharing link")
+}
+
+/**
+ * Revoke the active public sharing link for an owned complaint
+ */
+export async function revokeComplaintShareLink(complaintId) {
+  const res = await api.delete(`/complaints/${encodeURIComponent(complaintId)}/share`)
+  if (res.data?.success) {
+    return res.data
+  }
+  throw new Error(res.data?.message || "Unable to revoke public sharing link")
+}
+
+/**
+ * Fetch sanitized complaint ticket details anonymously using a public share token
+ */
+export async function getPublicComplaintByToken(token) {
+  try {
+    const res = await publicApi.get(`/public/complaints/${encodeURIComponent(token)}`)
+    if (res.data?.success && res.data.complaint) {
+      return res.data.complaint
+    }
+    throw new Error(res.data?.message || "Tracking link is unavailable.")
+  } catch (err) {
+    const message =
+      err.response?.data?.message ||
+      err.message ||
+      "This tracking link is invalid, expired, or has been revoked."
+    const error = new Error(message)
+    error.status = err.response?.status || 500
+    throw error
   }
 }

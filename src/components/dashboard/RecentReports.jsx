@@ -1,10 +1,12 @@
-import React from "react"
+import React, { useState } from "react"
 import { Link } from "react-router-dom"
 import { Icon } from "./Icons.jsx"
 import StatusBadge from "./StatusBadge.jsx"
+import ShareComplaintModal from "./ShareComplaintModal.jsx"
 
 export default function RecentReports({ reports = [], limit = 4, loading = false }) {
   const displayReports = reports.slice(0, limit)
+  const [shareTarget, setShareTarget] = useState(null)
 
   return (
     <div className="cf-recent-reports-section">
@@ -99,16 +101,34 @@ export default function RecentReports({ reports = [], limit = 4, loading = false
                     <Icon name="thumbsUp" size={14} />
                     <span>{report.upvotes || 1} Citizens Supported</span>
                   </div>
-                  <Link to={`/dashboard/reports/${report.id || report.complaintId}`} className="cf-report-details-btn">
-                    <span>View Details</span>
-                    <Icon name="arrowRight" size={14} />
-                  </Link>
+                  <div className="cf-report-footer-actions">
+                    <button
+                      type="button"
+                      className="cf-share-trigger-btn"
+                      onClick={() => setShareTarget(report)}
+                      title={`Share ticket ${report.id || report.complaintId}`}
+                      aria-label={`Share complaint ${report.title}`}
+                    >
+                      <Icon name="share" size={14} />
+                      <span>Share</span>
+                    </button>
+                    <Link to={`/dashboard/reports/${report.id || report.complaintId}`} className="cf-report-details-btn">
+                      <span>View Details</span>
+                      <Icon name="arrowRight" size={14} />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
           ))}
         </div>
       )}
+
+      <ShareComplaintModal
+        isOpen={Boolean(shareTarget)}
+        onClose={() => setShareTarget(null)}
+        complaint={shareTarget}
+      />
     </div>
   )
 }

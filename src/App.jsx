@@ -16,6 +16,7 @@ import Notifications from "./pages/Notifications.jsx"
 import CommunityImpact from "./pages/CommunityImpact.jsx"
 import Profile from "./pages/Profile.jsx"
 import Settings from "./pages/Settings.jsx"
+import PublicTrackComplaint from "./pages/PublicTrackComplaint.jsx"
 
 // Admin Dashboard Components & Pages
 import AdminLayout from "./components/admin/AdminLayout.jsx"
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="/auth" element={<Login />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/track/:token" element={<PublicTrackComplaint />} />
 
           {/* Admin Public Login Route */}
           <Route path="/admin/login" element={<AdminLogin />} />

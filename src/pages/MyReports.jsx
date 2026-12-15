@@ -2,6 +2,7 @@ import React, { useState } from "react"
 import { Link, useOutletContext, useSearchParams } from "react-router-dom"
 import { Icon } from "../components/dashboard/Icons.jsx"
 import StatusBadge from "../components/dashboard/StatusBadge.jsx"
+import ShareComplaintModal from "../components/dashboard/ShareComplaintModal.jsx"
 import { mockCategories } from "../data/mockReports.js"
 
 export default function MyReports() {
@@ -13,6 +14,7 @@ export default function MyReports() {
   const [categoryFilter, setCategoryFilter] = useState("all")
   const [searchTerm, setSearchTerm] = useState(initialSearch)
   const [sortBy, setSortBy] = useState("newest")
+  const [shareTarget, setShareTarget] = useState(null)
 
   // Check if any filter is active
   const hasActiveFilters =
@@ -341,24 +343,42 @@ export default function MyReports() {
                   </div>
                 </div>
 
-                {/* Card Footer with View Details */}
+                {/* Card Footer with Share & View Details */}
                 <div className="cf-report-footer">
                   <span className="cf-report-dept-tag">
                     {report.department ? report.department.split(" ")[0] : "MCC"}
                   </span>
-                  <Link
-                    to={`/dashboard/reports/${report.id}`}
-                    className="cf-report-details-btn"
-                  >
-                    <span>View Details</span>
-                    <Icon name="arrowRight" size={14} />
-                  </Link>
+                  <div className="cf-report-footer-actions">
+                    <button
+                      type="button"
+                      className="cf-share-trigger-btn"
+                      onClick={() => setShareTarget(report)}
+                      title={`Share ticket ${report.id}`}
+                      aria-label={`Share complaint ${report.title}`}
+                    >
+                      <Icon name="share" size={14} />
+                      <span>Share</span>
+                    </button>
+                    <Link
+                      to={`/dashboard/reports/${report.id}`}
+                      className="cf-report-details-btn"
+                    >
+                      <span>View Details</span>
+                      <Icon name="arrowRight" size={14} />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
           ))}
         </div>
       )}
+
+      <ShareComplaintModal
+        isOpen={Boolean(shareTarget)}
+        onClose={() => setShareTarget(null)}
+        complaint={shareTarget}
+      />
     </div>
   )
 }

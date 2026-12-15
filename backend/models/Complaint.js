@@ -164,6 +164,30 @@ const complaintSchema = new mongoose.Schema(
     isUserCreated: {
       type: Boolean,
       default: true
+    },
+    publicShareTokenHash: {
+      type: String,
+      unique: true,
+      sparse: true,
+      index: true,
+      select: false
+    },
+    publicShareNonce: {
+      type: String,
+      default: "",
+      select: false
+    },
+    publicShareEnabled: {
+      type: Boolean,
+      default: false
+    },
+    publicShareCreatedAt: {
+      type: Date,
+      default: null
+    },
+    publicShareRevokedAt: {
+      type: Date,
+      default: null
     }
   },
   {
@@ -182,6 +206,8 @@ complaintSchema.index({
 // Transform to safe object matching both Citizen & Admin dashboard expectations
 complaintSchema.methods.toSafeObject = function () {
   const obj = this.toObject()
+  delete obj.publicShareTokenHash
+  delete obj.publicShareNonce
   const isPopulatedUser = this.user && typeof this.user === "object" && this.user.name
 
   const citizenObj = isPopulatedUser
@@ -251,6 +277,91 @@ complaintSchema.methods.toSafeObject = function () {
           minute: "2-digit"
         })
       : "10:00 AM"
+  }
+}
+
+function sanitizePublicText(text = "") {
+  return String(text || "")
+    .replace(/\bby citizen [^.]+\./gi, "via CivicFix Citizen Portal.")
+    .replace(/\bby administrator [^.]+\./gi, "by Municipal Authority.")
+    .trim()
+}
+
+// Explicit whitelist serializer for anonymous public tracking (/track/:token)
+complaintSchema.methods.toPublicTrackObject = function () {
+  const submittedDate = this.createdAt
+    ? new Date(this.createdAt).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      })
+    : "Recent"
+
+  const submittedTime = this.createdAt
+    ? new Date(this.createdAt).toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit"
+      })
+    : ""
+
+  const lastUpdated = this.updatedAt
+    ? new Date(this.updatedAt).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      })
+    : submittedDate
+
+  const lastUpdatedTime = this.updatedAt
+    ? new Date(this.updatedAt).toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit"
+      })
+    : ""
+
+  const rawImages = Array.isArray(this.images) ? this.images.filter(Boolean) : []
+  const images = rawImages.length > 0 ? rawImages : this.image ? [this.image] : []
+
+  const timeline = Array.isArray(this.timeline)
+    ? this.timeline.map((item) => ({
+        stage: item.stage || item.status || "Update",
+        status: item.status || item.stage || "Update",
+        step: item.step || item.stage || "Status Update",
+        date: item.date || "Pending",
+        done: Boolean(item.done),
+        message: sanitizePublicText(item.adminRemarks || item.desc || "")
+      }))
+    : []
+
+  const isResolved = this.status === "Resolved"
+  const resolution = isResolved
+    ? {
+        date: this.resolution?.date || lastUpdated,
+        message: sanitizePublicText(this.resolution?.description || ""),
+        beforeImage: this.resolution?.beforeImage || "",
+        afterImage: this.resolution?.afterImage || ""
+      }
+    : null
+
+  return {
+    ticketId: this.complaintId,
+    title: this.title,
+    description: this.description,
+    category: this.category,
+    status: this.status,
+    statusKey: this.statusKey || String(this.status || "").toLowerCase().replace(/\s+/g, "_"),
+    department: this.department || "Municipal Corporation",
+    location: this.location || "Municipal Jurisdiction",
+    image: images[0] || "",
+    images,
+    submittedAt: this.createdAt ? this.createdAt.toISOString() : null,
+    submittedDate,
+    submittedTime,
+    lastUpdated,
+    lastUpdatedTime,
+    lastUpdatedAt: this.updatedAt ? this.updatedAt.toISOString() : null,
+    timeline,
+    resolution
   }
 }
 
